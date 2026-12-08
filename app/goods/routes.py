@@ -41,7 +41,10 @@ def index():
     query = Goods.query.filter(Goods.status == 'on_sale')
 
     if q:
-        query = query.filter(Goods.title.contains(q) | Goods.description.contains(q))
+        # Explicit case-insensitive matching on both MySQL and openGauss.
+        # Escape wildcard characters so user input is a literal substring.
+        query = query.filter(Goods.title.icontains(q, autoescape=True) |
+                             Goods.description.icontains(q, autoescape=True))
     if category_id:
         query = query.filter(Goods.category_id == category_id)
     if min_price is not None:
@@ -59,7 +62,7 @@ def index():
         'price_desc': Goods.price.desc(),
         'popular': Goods.view_count.desc(),
     }
-    query = query.order_by(sort_map.get(sort, Goods.created_at.desc()))
+    query = query.order_by(sort_map.get(sort, Goods.created_at.desc()), Goods.goods_id.desc())
 
     pagination = query.paginate(page=page, per_page=12, error_out=False)
 

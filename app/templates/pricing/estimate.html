@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}参考定价 - 校园二手交易平台{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">二手商品参考定价</h1>
+<p>填写原价与新旧程度，获取参考价格。建议仅作参考，最终售价由卖家决定。</p>
+<p class="text-muted">当前模型仅考虑原价与新旧程度，无法反映品类、品牌及实际损耗差异。</p>
+<form method="post" class="col-lg-6">
+    {{ form.hidden_tag() }}
+    {% for field in [form.original_price, form.condition] %}
+    <div class="mb-3">
+        {{ field.label(class_='form-label') }}
+        {{ field(class_='form-control') }}
+        {% for message in field.errors %}<div class="text-danger">{{ message }}</div>{% endfor %}
+    </div>
+    {% endfor %}
+    {{ form.submit(class_='btn btn-primary') }}
+</form>
+{% if error %}<div class="alert alert-warning mt-3" role="alert">{{ error }}</div>{% endif %}
+{% if prediction is not none %}
+<div class="alert alert-success mt-3" role="status">参考价格：¥{{ prediction }}</div>
+{% endif %}
+{% endblock %}

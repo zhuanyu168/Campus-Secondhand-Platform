@@ -1,0 +1,5 @@
+-r requirements.txt
+opengauss-sqlalchemy==2.4.0
+# Linux 部署优先使用与服务器匹配的 openGauss psycopg2 驱动。
+# Windows 本地开发使用 binary 驱动时须核对服务器的认证兼容性。
+psycopg2-binary>=2.9.10,<3

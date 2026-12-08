@@ -7,8 +7,8 @@ class Review(db.Model):
     __table_args__ = (
         UniqueConstraint('order_id', name='uk_order'),
         CheckConstraint('rating BETWEEN 1 AND 5', name='chk_rating_range'),
-        Index('idx_seller', 'seller_id'),
-        Index('idx_reviewer', 'reviewer_id'),
+        Index('idx_seller_review', 'seller_id'),
+        Index('idx_reviewer_review', 'reviewer_id'),
         {'mysql_charset': 'utf8mb4'}
     )
 

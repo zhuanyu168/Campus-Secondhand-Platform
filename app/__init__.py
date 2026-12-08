@@ -32,7 +32,7 @@ def create_app(config_override=None):
         return render_template('errors/500.html'), 500
 
     # 自动激活已存在的蓝图模块
-    _modules = ['goods', 'auth', 'order', 'favorite', 'review', 'admin']
+    _modules = ['goods', 'auth', 'order', 'favorite', 'review', 'admin', 'pricing']
     for mod_name in _modules:
         try:
             mod = importlib.import_module(f'app.{mod_name}')

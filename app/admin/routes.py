@@ -1,4 +1,5 @@
 from flask import request, redirect, url_for, flash, render_template, session
+from datetime import date, datetime, time, timedelta
 from app import db
 from app.admin import admin_bp
 from app.models import User, Goods, Category, OrderInfo, AdminLog, Review
@@ -212,10 +213,15 @@ def admin_logs():
     query = AdminLog.query
     if action_filter:
         query = query.filter(AdminLog.action == action_filter)
-    if date_from:
-        query = query.filter(AdminLog.created_at >= date_from)
-    if date_to:
-        query = query.filter(AdminLog.created_at <= date_to + ' 23:59:59')
+    try:
+        if date_from:
+            query = query.filter(AdminLog.created_at >= datetime.combine(date.fromisoformat(date_from), time.min))
+        if date_to:
+            end = datetime.combine(date.fromisoformat(date_to), time.min) + timedelta(days=1)
+            query = query.filter(AdminLog.created_at < end)
+    except (ValueError, OverflowError):
+        flash('请输入有效的筛选日期', 'error')
+        return redirect(url_for('admin.admin_logs'))
 
     pagination = query.order_by(AdminLog.created_at.desc()).paginate(
         page=page, per_page=per_page, error_out=False

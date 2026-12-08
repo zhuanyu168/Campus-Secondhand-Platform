@@ -7,7 +7,7 @@ class User(db.Model):
     __table_args__ = (
         UniqueConstraint('username', name='uk_username'),
         UniqueConstraint('student_id', name='uk_student_id'),
-        Index('idx_region', 'region'),
+        Index('idx_region_user', 'region'),
         {'mysql_charset': 'utf8mb4'}
     )
 
@@ -21,8 +21,8 @@ class User(db.Model):
     wechat = db.Column(db.String(50), nullable=True)
     region = db.Column(db.String(50), nullable=False)
     avatar = db.Column(db.String(255), nullable=True)
-    role = db.Column(db.Enum('user', 'admin'), default='user')
-    status = db.Column(db.Enum('active', 'banned'), default='active')
+    role = db.Column(db.Enum('user', 'admin', native_enum=False, create_constraint=True, name='chk_user_role'), default='user')
+    status = db.Column(db.Enum('active', 'banned', native_enum=False, create_constraint=True, name='chk_user_status'), default='active')
     created_at = db.Column(db.DateTime, default=db.func.current_timestamp())
     updated_at = db.Column(db.DateTime, default=db.func.current_timestamp(),
                            onupdate=db.func.current_timestamp())

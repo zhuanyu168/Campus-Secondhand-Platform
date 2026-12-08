@@ -6,7 +6,7 @@ class GoodsImage(db.Model):
     __tablename__ = 'goods_image'
     __table_args__ = (
         CheckConstraint('is_main IN (0, 1)', name='chk_is_main_bool'),
-        Index('idx_goods', 'goods_id'),
+        Index('idx_goods_goods_image', 'goods_id'),
         {'mysql_charset': 'utf8mb4'}
     )
 

@@ -5,10 +5,10 @@ from app import db
 class AdminLog(db.Model):
     __tablename__ = 'admin_log'
     __table_args__ = (
-        Index('idx_admin', 'admin_id'),
-        Index('idx_action', 'action'),
-        Index('idx_target', 'target_type', 'target_id'),
-        Index('idx_created_at', 'created_at'),
+        Index('idx_admin_admin_log', 'admin_id'),
+        Index('idx_action_admin_log', 'action'),
+        Index('idx_target_admin_log', 'target_type', 'target_id'),
+        Index('idx_created_at_admin_log', 'created_at'),
         {'mysql_charset': 'utf8mb4'}
     )
 
