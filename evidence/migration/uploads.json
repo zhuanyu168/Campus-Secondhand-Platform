@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-12-07T15:39:29.929747+08:00",
+  "status": "PASSED",
+  "files": [
+    {
+      "relative_path": "goods_7/ef1a0bc51eb44196bd32bb4a614c46bb.png",
+      "bytes": 68,
+      "source_sha256": "02ed3c6c462e2320014c77f32ba471e6c1db29829ed3efe0ffdf59cd17050dcb",
+      "target_sha256": "02ed3c6c462e2320014c77f32ba471e6c1db29829ed3efe0ffdf59cd17050dcb",
+      "passed": true
+    }
+  ]
+}

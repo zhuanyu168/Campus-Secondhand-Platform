@@ -1,0 +1,10 @@
+{
+  "target": {
+    "host": "127.0.0.1",
+    "port": 5432,
+    "user": "campus_migrator",
+    "password": "REPLACE_WITH_YOUR_OWN_LOCAL_PASSWORD",
+    "database": "campus_secondhand_og_test",
+    "sslmode": "disable"
+  }
+}

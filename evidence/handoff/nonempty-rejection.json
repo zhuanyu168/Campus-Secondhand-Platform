@@ -1,0 +1,12 @@
+{
+  "started_at": "2026-12-09T00:27:24.888517+08:00",
+  "status": "FAILED",
+  "tables": [],
+  "target_database": "campus_handoff_validation_test",
+  "error": {
+    "type": "RuntimeError",
+    "sqlstate": null,
+    "message": "Target is not empty; no data was overwritten: user"
+  },
+  "finished_at": "2026-12-09T00:27:25.055144+08:00"
+}

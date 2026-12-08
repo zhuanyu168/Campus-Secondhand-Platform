@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-12-09T00:27:25.298490+08:00",
+  "status": "PASSED",
+  "scope": "Fresh Git-tree extraction and a newly created dedicated database on the existing openEuler course VM; not a second physical computer.",
+  "database": "campus_handoff_validation_test",
+  "source_mysql_required": false,
+  "configuration": "Target-only private JSON; no source MySQL credentials supplied.",
+  "rows": 35,
+  "tables": 8,
+  "behavior_checks": 40,
+  "nonempty_restore_rejected": true,
+  "application_adaptation": "Pending teammate implementation; original app/models not changed."
+}

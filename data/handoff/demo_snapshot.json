@@ -1,0 +1,663 @@
+{
+  "format": "campus-demo-snapshot-v1",
+  "exported_at": "2026-12-09T00:21:53.019533+08:00",
+  "purpose": "Course demonstration data only; independent local restoration for teammates.",
+  "data_origin": "Repository init_data.sql plus leader original-application demonstration, 2026-12-07.",
+  "source_baseline": "evidence/migration/verification.json",
+  "tables": {
+    "user": {
+      "columns": [
+        "user_id",
+        "username",
+        "password",
+        "real_name",
+        "student_id",
+        "phone",
+        "email",
+        "wechat",
+        "region",
+        "avatar",
+        "role",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "row_count": 4,
+      "sha256": "223456901de0c2047c270f134c1ddd19ece28620480813bafcd9598c0812945d",
+      "next_id": 5,
+      "rows": [
+        [
+          1,
+          "admin",
+          "scrypt:32768:8:1$V0uviXt82I2sEn2f$ed7e932277c286f8042b4f02b7eccaf9af75b8c10e9809b1260b1b5443e5c1c1d720ebe4b28ea1a4a43d64c25781a21238d917099d0a92a4efec1cdb95d696a7",
+          "管理员",
+          "2024000001",
+          "13800000001",
+          "admin@campus.edu",
+          "admin_wx",
+          "北区",
+          null,
+          "admin",
+          "active",
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          },
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          }
+        ],
+        [
+          2,
+          "zhangsan",
+          "scrypt:32768:8:1$V4e22BEUoBW1JQXk$2dd5b3949e0a18aa39cb652cce8496d3a6a75ff00a348e673eda9a388c7790c04be0b6cd16ecdbfa866e64df1b30304b059a3a890d87b0042762363a7d1ec80c",
+          "张三",
+          "2022010001",
+          "13800138000",
+          "zhangsan@campus.edu",
+          "zs_wx",
+          "北区",
+          null,
+          "user",
+          "active",
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          },
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          }
+        ],
+        [
+          3,
+          "lisi",
+          "scrypt:32768:8:1$MmJy6sFcAQyg9Oud$6e4a7c1adc723ddafd8623f33b2641eee3b971b8e62b76f82468a778c9259f34e59d50fb15845ea5225bb3d98794809b8f5ebdd6e0d2baa593db3bf72f3ef28d",
+          "李四",
+          "2022010002",
+          "13800138001",
+          "lisi@campus.edu",
+          "ls_wx",
+          "南区",
+          null,
+          "user",
+          "active",
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          },
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          }
+        ],
+        [
+          4,
+          "wangwu",
+          "scrypt:32768:8:1$jFZjTtfm8qTF5NZD$62a12f1d96038ae4ab8d3689f460c0b100e078ba397a6adc560e77e63b5c084f5ba15624353de9ea32371e1d88d8ea9ec0613c45a1b0a4535e00d2410bbeaa60",
+          "王五",
+          "2022010003",
+          "13800138002",
+          "wangwu@campus.edu",
+          "ww_wx",
+          "北区",
+          null,
+          "user",
+          "active",
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          },
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          }
+        ]
+      ]
+    },
+    "category": {
+      "columns": [
+        "category_id",
+        "category_name",
+        "description",
+        "sort_order",
+        "created_at"
+      ],
+      "row_count": 6,
+      "sha256": "0702c8eabd21e98b14b6d8a2fea59ef60cd5203ab048231fa0f3f71d68704e3b",
+      "next_id": 7,
+      "rows": [
+        [
+          1,
+          "教材书籍",
+          "各类教材、参考书、考试资料",
+          1,
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          }
+        ],
+        [
+          2,
+          "电子产品",
+          "手机、电脑、平板、配件等",
+          2,
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          }
+        ],
+        [
+          3,
+          "生活用品",
+          "日用品、小家电、床上用品等",
+          3,
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          }
+        ],
+        [
+          4,
+          "服装鞋帽",
+          "衣服、鞋子、包包、配饰",
+          4,
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          }
+        ],
+        [
+          5,
+          "运动户外",
+          "运动器材、户外装备、健身用品",
+          5,
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          }
+        ],
+        [
+          6,
+          "其他",
+          "不属于以上分类的物品",
+          6,
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          }
+        ]
+      ]
+    },
+    "goods": {
+      "columns": [
+        "goods_id",
+        "seller_id",
+        "category_id",
+        "title",
+        "description",
+        "price",
+        "original_price",
+        "region",
+        "condition_level",
+        "status",
+        "view_count",
+        "contact_phone",
+        "contact_wechat",
+        "created_at",
+        "updated_at"
+      ],
+      "row_count": 7,
+      "sha256": "d6f6a7487d1b7050f35076f210879e1757f24a642780fe7c758236710bf99404",
+      "next_id": 8,
+      "rows": [
+        [
+          1,
+          2,
+          1,
+          "高等数学同济第七版",
+          "九成新，少量笔记，适合大一新生",
+          {
+            "decimal": "25.00"
+          },
+          {
+            "decimal": "59.00"
+          },
+          "北区",
+          "like_new",
+          "on_sale",
+          15,
+          "13800138000",
+          "zs_wx",
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          },
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          }
+        ],
+        [
+          2,
+          2,
+          2,
+          "iPad Air 4 64G 深空灰",
+          "电池健康95%，带原装充电器，无磕碰",
+          {
+            "decimal": "2800.00"
+          },
+          {
+            "decimal": "4799.00"
+          },
+          "北区",
+          "used",
+          "on_sale",
+          42,
+          "13800138000",
+          "zs_wx",
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          },
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          }
+        ],
+        [
+          3,
+          3,
+          3,
+          "宜家台灯",
+          "使用半年，功能完好，暖光",
+          {
+            "decimal": "35.00"
+          },
+          {
+            "decimal": "99.00"
+          },
+          "南区",
+          "used",
+          "on_sale",
+          8,
+          "13800138001",
+          "ls_wx",
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          },
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          }
+        ],
+        [
+          4,
+          3,
+          4,
+          "耐克运动鞋 42码",
+          "穿过两次，几乎全新，原盒在",
+          {
+            "decimal": "200.00"
+          },
+          {
+            "decimal": "599.00"
+          },
+          "南区",
+          "like_new",
+          "on_sale",
+          23,
+          "13800138001",
+          "ls_wx",
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          },
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          }
+        ],
+        [
+          5,
+          4,
+          2,
+          "罗技机械键盘 K845",
+          "红轴，使用一年，按键全部正常",
+          {
+            "decimal": "150.00"
+          },
+          {
+            "decimal": "299.00"
+          },
+          "北区",
+          "used",
+          "on_sale",
+          31,
+          "13800138002",
+          "ww_wx",
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          },
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          }
+        ],
+        [
+          6,
+          4,
+          5,
+          "瑜伽垫",
+          "加厚防滑，几乎没用过",
+          {
+            "decimal": "30.00"
+          },
+          {
+            "decimal": "89.00"
+          },
+          "北区",
+          "like_new",
+          "off_shelf",
+          12,
+          "13800138002",
+          "ww_wx",
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          },
+          {
+            "datetime": "2026-12-07T15:32:11.000000"
+          }
+        ],
+        [
+          7,
+          2,
+          1,
+          "组长迁移验证教材 演示数据",
+          "中文，逗号与换行\n原价为 NULL，保留单引号 ' 与金额精度。",
+          {
+            "decimal": "18.80"
+          },
+          null,
+          "北区",
+          "used",
+          "sold",
+          0,
+          null,
+          null,
+          {
+            "datetime": "2026-12-07T15:31:28.000000"
+          },
+          {
+            "datetime": "2026-12-07T15:31:28.000000"
+          }
+        ]
+      ]
+    },
+    "goods_image": {
+      "columns": [
+        "image_id",
+        "goods_id",
+        "image_url",
+        "is_main",
+        "sort_order",
+        "created_at"
+      ],
+      "row_count": 10,
+      "sha256": "a0527fa54a95db0cd4ffcc25375d724b8b6f1e4b645e6c4ecfcaaadf55295ea1",
+      "next_id": 11,
+      "rows": [
+        [
+          1,
+          1,
+          "/static/img/default-goods.svg",
+          1,
+          0,
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          }
+        ],
+        [
+          2,
+          1,
+          "/static/img/default-goods.svg",
+          0,
+          1,
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          }
+        ],
+        [
+          3,
+          2,
+          "/static/img/default-goods.svg",
+          1,
+          0,
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          }
+        ],
+        [
+          4,
+          2,
+          "/static/img/default-goods.svg",
+          0,
+          1,
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          }
+        ],
+        [
+          5,
+          2,
+          "/static/img/default-goods.svg",
+          0,
+          2,
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          }
+        ],
+        [
+          6,
+          3,
+          "/static/img/default-goods.svg",
+          1,
+          0,
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          }
+        ],
+        [
+          7,
+          4,
+          "/static/img/default-goods.svg",
+          1,
+          0,
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          }
+        ],
+        [
+          8,
+          5,
+          "/static/img/default-goods.svg",
+          1,
+          0,
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          }
+        ],
+        [
+          9,
+          5,
+          "/static/img/default-goods.svg",
+          0,
+          1,
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          }
+        ],
+        [
+          10,
+          7,
+          "/static/uploads/goods_7/ef1a0bc51eb44196bd32bb4a614c46bb.png",
+          1,
+          0,
+          {
+            "datetime": "2026-12-07T15:31:28.000000"
+          }
+        ]
+      ]
+    },
+    "favorite": {
+      "columns": [
+        "favorite_id",
+        "user_id",
+        "goods_id",
+        "created_at"
+      ],
+      "row_count": 1,
+      "sha256": "82c4f95e3efde82764f85bd26229939c5ca65fec148943e332545f273620b9be",
+      "next_id": 2,
+      "rows": [
+        [
+          1,
+          3,
+          7,
+          {
+            "datetime": "2026-12-07T15:31:28.000000"
+          }
+        ]
+      ]
+    },
+    "order_info": {
+      "columns": [
+        "order_id",
+        "order_no",
+        "buyer_id",
+        "seller_id",
+        "goods_id",
+        "status",
+        "remark",
+        "created_at",
+        "updated_at"
+      ],
+      "row_count": 4,
+      "sha256": "c3b20a4edcbf7bb6debcaae35d6bba8b927210df7a8a3687bbd2447aec1928e1",
+      "next_id": 5,
+      "rows": [
+        [
+          1,
+          "ORD202505270001",
+          3,
+          2,
+          1,
+          "completed",
+          "请尽快发货",
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          },
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          }
+        ],
+        [
+          2,
+          "ORD202505270002",
+          4,
+          2,
+          2,
+          "confirmed",
+          "面交",
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          },
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          }
+        ],
+        [
+          3,
+          "ORD202505270003",
+          2,
+          3,
+          3,
+          "pending",
+          null,
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          },
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          }
+        ],
+        [
+          4,
+          "2026120715312872ae62",
+          3,
+          2,
+          7,
+          "completed",
+          "迁移前通过原系统完成的演示交易",
+          {
+            "datetime": "2026-12-07T15:31:28.000000"
+          },
+          {
+            "datetime": "2026-12-07T15:31:28.000000"
+          }
+        ]
+      ]
+    },
+    "admin_log": {
+      "columns": [
+        "log_id",
+        "admin_id",
+        "action",
+        "target_type",
+        "target_id",
+        "detail",
+        "created_at"
+      ],
+      "row_count": 1,
+      "sha256": "d271a80a36522147bca248aef7fa0499f266c175fa6d06c27b36b112497d9c90",
+      "next_id": 2,
+      "rows": [
+        [
+          1,
+          1,
+          "off_shelf_goods",
+          "goods",
+          6,
+          "下架商品 瑜伽垫",
+          {
+            "datetime": "2026-12-07T15:32:11.000000"
+          }
+        ]
+      ]
+    },
+    "review": {
+      "columns": [
+        "review_id",
+        "order_id",
+        "reviewer_id",
+        "seller_id",
+        "rating",
+        "content",
+        "created_at"
+      ],
+      "row_count": 2,
+      "sha256": "3788ed28f4c8bddb05a4abb1075df5ad5d1189a92f3751d213cca77ddd3ef725",
+      "next_id": 3,
+      "rows": [
+        [
+          1,
+          1,
+          3,
+          2,
+          5,
+          "书保存得很好，笔记也很清晰，感谢学长！",
+          {
+            "datetime": "2026-12-07T15:25:57.000000"
+          }
+        ],
+        [
+          2,
+          4,
+          3,
+          2,
+          5,
+          "组长基线演示：中文，换行\n与单引号 ' 均保留。",
+          {
+            "datetime": "2026-12-07T15:31:28.000000"
+          }
+        ]
+      ]
+    }
+  },
+  "uploads": [
+    {
+      "path": "goods_7/ef1a0bc51eb44196bd32bb4a614c46bb.png",
+      "bytes": 68,
+      "sha256": "02ed3c6c462e2320014c77f32ba471e6c1db29829ed3efe0ffdf59cd17050dcb"
+    }
+  ]
+}

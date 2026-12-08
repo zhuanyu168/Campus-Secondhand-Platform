@@ -1,0 +1,40 @@
+{
+  "captured_at": "2026-12-07T15:45:05.826751+08:00",
+  "os": "Linux-6.6.0-145.0.13.139.oe2403.x86_64-x86_64-with-glibc2.38",
+  "python": "3.11.6",
+  "machine": "x86_64",
+  "packages": {
+    "Flask": "3.1.3",
+    "Flask-SQLAlchemy": "3.1.1",
+    "SQLAlchemy": "2.1.10",
+    "PyMySQL": "1.2.4",
+    "py-opengauss": "1.3.11",
+    "opengauss-sqlalchemy": "2.4.0",
+    "psycopg2": "2.9.10"
+  },
+  "source_version": "8.0.46",
+  "target_version": "(openGauss 7.0.0 build 2397a86f) compiled at 2026-09-23 00:09:53 commit 1003 last mr 9774 release on x86_64-pc-linux-gnu, compiled by g++ (GCC) 10.3.0, 64-bit",
+  "target_compatibility": "PG",
+  "target_encoding": "UTF8",
+  "target_timezone": "Asia/Shanghai",
+  "source_settings": [
+    [
+      "SYSTEM",
+      "SYSTEM",
+      "utf8mb4",
+      "utf8mb4_unicode_ci"
+    ]
+  ],
+  "cpu": "Architecture:                         x86_64\nCPU op-mode(s):                       32-bit, 64-bit\nAddress sizes:                        45 bits physical, 48 bits virtual\nByte Order:                           Little Endian\nCPU(s):                               4\nOn-line CPU(s) list:                  0-3\nVendor ID:                            GenuineIntel\nBIOS Vendor ID:                       GenuineIntel\nModel name:                           12th Gen Intel(R) Core(TM) i7-12700\nBIOS Model name:                      12th Gen Intel(R) Core(TM) i7-12700  CPU @ 2.1GHz\nBIOS CPU family:                      2\nCPU family:                           6\nModel:                                143\nThread(s) per core:                   1\nCore(s) per socket:                   4\nSocket(s):                            1\nStepping:                             8\nBogoMIPS:                             4223.99\nFlags:                                fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid tsc_known_freq pni pclmulqdq vmx ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves avx_vnni arat vnmi umip pku ospke gfni vaes vpclmulqdq rdpid movdiri movdir64b fsrm md_clear serialize flush_l1d arch_capabilities\nVirtualization:                       VT-x\nHypervisor vendor:                    VMware\nVirtualization type:                  full\nL1d cache:                            192 KiB (4 instances)\nL1i cache:                            128 KiB (4 instances)\nL2 cache:                             5 MiB (4 instances)\nL3 cache:                             25 MiB (1 instance)\nNUMA node(s):                         1\nNUMA node0 CPU(s):                    0-3\nVulnerability Gather data sampling:   Not affected\nVulnerability Itlb multihit:          KVM: Mitigation: VMX disabled\nVulnerability L1tf:                   Not affected\nVulnerability Mds:                    Not affected\nVulnerability Meltdown:               Not affected\nVulnerability Mmio stale data:        Unknown: No mitigations\nVulnerability Reg file data sampling: Not affected\nVulnerability Retbleed:               Not affected\nVulnerability Spec rstack overflow:   Not affected\nVulnerability Spec store bypass:      Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:             Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:             Vulnerable: eIBRS with unprivileged eBPF\nVulnerability Srbds:                  Not affected\nVulnerability Tsa:                    Not affected\nVulnerability Tsx async abort:        Not affected\nVulnerability Vmscape:                Not affected\n",
+  "memory": "               total        used        free      shared  buff/cache   available\nMem:           7.5Gi       2.0Gi       1.5Gi       365Mi       4.6Gi       5.5Gi\nSwap:             0B          0B          0B\n",
+  "files": {
+    "schema.sql": "ba00bca1354ebd05da036bb29fb44ea4fc9e7aadd170f52f36bec39d11ad82af",
+    "init_data.sql": "959a3e7983c0e8b0e175f1ba39228422a61bf6606fa65c5e7deeb2db6953cd3f",
+    "sql/opengauss/00_create_databases.sql": "7544aa330458288ad8a35ed847cf40d38635f5a933ca13971b9da49f8a7ecb8b",
+    "sql/opengauss/01_schema.sql": "81e60be641564890b3efb820d289fd1adae14395a48a56aeee1bef08818aa25f",
+    "sql/opengauss/02_triggers.sql": "f2592b15dcfeeac0c4a3017197c3ec87d19e978b6c99bad1c0fbf4d5c405dbdd",
+    "sql/opengauss/03_reset_sequences.sql": "e5f26ad556afa6de1e23df19169c9a1cdaa18fc10a7d7ed71917396c22f847a0",
+    "sql/opengauss/04_inspect.sql": "a10235f58a0b733c49ff287004904bc73b5ab77929d9d83863a3449d76e6f42b",
+    "sql/opengauss/05_db4ai_environment_probe.sql": "477dd9ab6bf70663d10116d8608e893838dde7f7790d2bad5534fc5eee8066c5"
+  }
+}

@@ -1,0 +1,8 @@
+user: 4 rows verified, next_id=5
+category: 6 rows verified, next_id=7
+goods: 7 rows verified, next_id=8
+goods_image: 10 rows verified, next_id=11
+favorite: 1 rows verified, next_id=2
+order_info: 4 rows verified, next_id=5
+admin_log: 1 rows verified, next_id=2
+review: 2 rows verified, next_id=3

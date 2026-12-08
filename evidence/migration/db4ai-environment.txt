@@ -1,0 +1,37 @@
+MODEL CREATED. PROCESSED 1
+                                 gs_explain_model                                  
+-----------------------------------------------------------------------------------
+ Name: campus_environment_probe_model                                             +
+ Algorithm: linear_regression                                                     +
+ Query: CREATE MODEL campus_environment_probe_model                               +
+ USING linear_regression                                                          +
+ FEATURES x                                                                       +
+ TARGET y                                                                         +
+ FROM (SELECT n::double precision / 40 AS x, (2*n::double precision / 40 + 1) AS y+
+       FROM generate_series(1,40) AS n) AS training;                              +
+ Return type: Float64                                                             +
+ Pre-processing time: 0.000000                                                    +
+ Execution time: 0.000020                                                         +
+ Processed tuples: 40                                                             +
+ Discarded tuples: 0                                                              +
+ batch_size: 1000                                                                 +
+ decay: 0.9500000000                                                              +
+ learning_rate: 0.8000000000                                                      +
+ max_iterations: 100                                                              +
+ max_seconds: 0                                                                   +
+ optimizer: gd                                                                    +
+ tolerance: 0.0005000000                                                          +
+ seed: 1796629170                                                                 +
+ verbose: false                                                                   +
+ mse: 0.0260614622                                                                +
+ weights: {1.4448131514759,1.30431908412503}                                      +
+ 
+(1 row)
+
+ smoke_prediction 
+------------------
+ 2.02672565986298
+(1 row)
+
+DROP MODEL
+total time: 4  ms

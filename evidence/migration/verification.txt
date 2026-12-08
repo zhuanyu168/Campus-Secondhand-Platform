@@ -1,0 +1,9 @@
+user: 4/4 rows; PASS
+category: 6/6 rows; PASS
+goods: 7/7 rows; PASS
+goods_image: 10/10 rows; PASS
+favorite: 1/1 rows; PASS
+order_info: 4/4 rows; PASS
+admin_log: 1/1 rows; PASS
+review: 2/2 rows; PASS
+Overall: PASSED; 12 foreign-key relationships checked

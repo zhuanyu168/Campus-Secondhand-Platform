@@ -1,0 +1,40 @@
+user generated primary key: PASS
+category generated primary key: PASS
+goods generated primary key: PASS
+goods_image generated primary key: PASS
+favorite generated primary key: PASS
+order_info generated primary key: PASS
+admin_log generated primary key: PASS
+review generated primary key: PASS
+duplicate username: PASS
+duplicate student ID: PASS
+user.role invalid enum: PASS
+user.status invalid enum: PASS
+goods.condition_level invalid enum: PASS
+goods.status invalid enum: PASS
+order_info.status invalid enum: PASS
+rating 0: PASS
+rating 6: PASS
+invalid image boolean: PASS
+view_count -1: PASS
+view_count 4294967296: PASS
+negative unsigned primary key: PASS
+invalid foreign key: PASS
+category delete restricted: PASS
+user historical INSERT time preserved: PASS
+user no-op UPDATE time preserved: PASS
+user changed UPDATE time refreshed: PASS
+user explicit UPDATE time preserved: PASS
+goods historical INSERT time preserved: PASS
+goods no-op UPDATE time preserved: PASS
+goods changed UPDATE time refreshed: PASS
+goods explicit UPDATE time preserved: PASS
+order_info historical INSERT time preserved: PASS
+order_info no-op UPDATE time preserved: PASS
+order_info changed UPDATE time refreshed: PASS
+order_info explicit UPDATE time preserved: PASS
+goods_image delete cascade: PASS
+favorite delete cascade: PASS
+order_info delete cascade: PASS
+review delete cascade: PASS
+test records rolled back; imported snapshot unchanged: PASS

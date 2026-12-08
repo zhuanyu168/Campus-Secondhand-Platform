@@ -1,0 +1,35 @@
+{
+  "captured_at": "2026-12-07T15:32:11.449569+08:00",
+  "type": "Original Flask route walkthrough with CSRF enabled; not browser UI regression",
+  "status": "PASSED",
+  "demonstration_goods_id": 7,
+  "demonstration_order_id": 4,
+  "steps": [
+    {
+      "route": "/auth/login",
+      "http_status": 302,
+      "redirect": "/"
+    },
+    {
+      "route": "/auth/login",
+      "http_status": 302,
+      "redirect": "/"
+    },
+    {
+      "check": "persisted completed trade and review",
+      "goods_id": 7,
+      "order_id": 4,
+      "passed": true
+    },
+    {
+      "route": "/auth/login",
+      "http_status": 302,
+      "redirect": "/"
+    },
+    {
+      "route": "/admin/goods/6/off_shelf",
+      "http_status": 302,
+      "redirect": "/admin/goods"
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "checked_at": "2026-12-07T15:51:38.207775+08:00",
+  "status": "PASSED",
+  "tables": [
+    {
+      "table": "user",
+      "source_rows": 4,
+      "target_rows": 4,
+      "missing_ids": [],
+      "extra_ids": [],
+      "field_differences": [],
+      "source_sha256": "223456901de0c2047c270f134c1ddd19ece28620480813bafcd9598c0812945d",
+      "target_sha256": "223456901de0c2047c270f134c1ddd19ece28620480813bafcd9598c0812945d",
+      "passed": true
+    },
+    {
+      "table": "category",
+      "source_rows": 6,
+      "target_rows": 6,
+      "missing_ids": [],
+      "extra_ids": [],
+      "field_differences": [],
+      "source_sha256": "0702c8eabd21e98b14b6d8a2fea59ef60cd5203ab048231fa0f3f71d68704e3b",
+      "target_sha256": "0702c8eabd21e98b14b6d8a2fea59ef60cd5203ab048231fa0f3f71d68704e3b",
+      "passed": true
+    },
+    {
+      "table": "goods",
+      "source_rows": 7,
+      "target_rows": 7,
+      "missing_ids": [],
+      "extra_ids": [],
+      "field_differences": [],
+      "source_sha256": "d6f6a7487d1b7050f35076f210879e1757f24a642780fe7c758236710bf99404",
+      "target_sha256": "d6f6a7487d1b7050f35076f210879e1757f24a642780fe7c758236710bf99404",
+      "passed": true
+    },
+    {
+      "table": "goods_image",
+      "source_rows": 10,
+      "target_rows": 10,
+      "missing_ids": [],
+      "extra_ids": [],
+      "field_differences": [],
+      "source_sha256": "a0527fa54a95db0cd4ffcc25375d724b8b6f1e4b645e6c4ecfcaaadf55295ea1",
+      "target_sha256": "a0527fa54a95db0cd4ffcc25375d724b8b6f1e4b645e6c4ecfcaaadf55295ea1",
+      "passed": true
+    },
+    {
+      "table": "favorite",
+      "source_rows": 1,
+      "target_rows": 1,
+      "missing_ids": [],
+      "extra_ids": [],
+      "field_differences": [],
+      "source_sha256": "82c4f95e3efde82764f85bd26229939c5ca65fec148943e332545f273620b9be",
+      "target_sha256": "82c4f95e3efde82764f85bd26229939c5ca65fec148943e332545f273620b9be",
+      "passed": true
+    },
+    {
+      "table": "order_info",
+      "source_rows": 4,
+      "target_rows": 4,
+      "missing_ids": [],
+      "extra_ids": [],
+      "field_differences": [],
+      "source_sha256": "c3b20a4edcbf7bb6debcaae35d6bba8b927210df7a8a3687bbd2447aec1928e1",
+      "target_sha256": "c3b20a4edcbf7bb6debcaae35d6bba8b927210df7a8a3687bbd2447aec1928e1",
+      "passed": true
+    },
+    {
+      "table": "admin_log",
+      "source_rows": 1,
+      "target_rows": 1,
+      "missing_ids": [],
+      "extra_ids": [],
+      "field_differences": [],
+      "source_sha256": "d271a80a36522147bca248aef7fa0499f266c175fa6d06c27b36b112497d9c90",
+      "target_sha256": "d271a80a36522147bca248aef7fa0499f266c175fa6d06c27b36b112497d9c90",
+      "passed": true
+    },
+    {
+      "table": "review",
+      "source_rows": 2,
+      "target_rows": 2,
+      "missing_ids": [],
+      "extra_ids": [],
+      "field_differences": [],
+      "source_sha256": "3788ed28f4c8bddb05a4abb1075df5ad5d1189a92f3751d213cca77ddd3ef725",
+      "target_sha256": "3788ed28f4c8bddb05a4abb1075df5ad5d1189a92f3751d213cca77ddd3ef725",
+      "passed": true
+    }
+  ],
+  "relationships": [
+    {
+      "relationship": "goods.seller_id->user.user_id",
+      "source_orphans": 0,
+      "target_orphans": 0,
+      "passed": true
+    },
+    {
+      "relationship": "goods.category_id->category.category_id",
+      "source_orphans": 0,
+      "target_orphans": 0,
+      "passed": true
+    },
+    {
+      "relationship": "goods_image.goods_id->goods.goods_id",
+      "source_orphans": 0,
+      "target_orphans": 0,
+      "passed": true
+    },
+    {
+      "relationship": "favorite.user_id->user.user_id",
+      "source_orphans": 0,
+      "target_orphans": 0,
+      "passed": true
+    },
+    {
+      "relationship": "favorite.goods_id->goods.goods_id",
+      "source_orphans": 0,
+      "target_orphans": 0,
+      "passed": true
+    },
+    {
+      "relationship": "order_info.buyer_id->user.user_id",
+      "source_orphans": 0,
+      "target_orphans": 0,
+      "passed": true
+    },
+    {
+      "relationship": "order_info.seller_id->user.user_id",
+      "source_orphans": 0,
+      "target_orphans": 0,
+      "passed": true
+    },
+    {
+      "relationship": "order_info.goods_id->goods.goods_id",
+      "source_orphans": 0,
+      "target_orphans": 0,
+      "passed": true
+    },
+    {
+      "relationship": "admin_log.admin_id->user.user_id",
+      "source_orphans": 0,
+      "target_orphans": 0,
+      "passed": true
+    },
+    {
+      "relationship": "review.order_id->order_info.order_id",
+      "source_orphans": 0,
+      "target_orphans": 0,
+      "passed": true
+    },
+    {
+      "relationship": "review.reviewer_id->user.user_id",
+      "source_orphans": 0,
+      "target_orphans": 0,
+      "passed": true
+    },
+    {
+      "relationship": "review.seller_id->user.user_id",
+      "source_orphans": 0,
+      "target_orphans": 0,
+      "passed": true
+    }
+  ],
+  "amounts": {
+    "price": {
+      "source": "3258.80",
+      "target": "3258.80",
+      "passed": true
+    },
+    "original_price": {
+      "source": "5944.00",
+      "target": "5944.00",
+      "passed": true
+    }
+  },
+  "business_observations": [
+    [
+      1,
+      "completed",
+      "on_sale"
+    ],
+    [
+      2,
+      "confirmed",
+      "on_sale"
+    ]
+  ]
+}

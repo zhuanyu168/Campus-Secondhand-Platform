@@ -1,0 +1,1046 @@
+{
+  "tables": [
+    [
+      "admin_log"
+    ],
+    [
+      "category"
+    ],
+    [
+      "favorite"
+    ],
+    [
+      "goods"
+    ],
+    [
+      "goods_image"
+    ],
+    [
+      "order_info"
+    ],
+    [
+      "review"
+    ],
+    [
+      "user"
+    ]
+  ],
+  "columns": [
+    [
+      "admin_log",
+      "log_id",
+      "bigint",
+      "NO",
+      "nextval('admin_log_log_id_seq'::regclass)"
+    ],
+    [
+      "admin_log",
+      "admin_id",
+      "bigint",
+      "NO",
+      null
+    ],
+    [
+      "admin_log",
+      "action",
+      "character varying",
+      "NO",
+      null
+    ],
+    [
+      "admin_log",
+      "target_type",
+      "character varying",
+      "YES",
+      "NULL::character varying"
+    ],
+    [
+      "admin_log",
+      "target_id",
+      "bigint",
+      "YES",
+      null
+    ],
+    [
+      "admin_log",
+      "detail",
+      "text",
+      "YES",
+      null
+    ],
+    [
+      "admin_log",
+      "created_at",
+      "timestamp without time zone",
+      "YES",
+      "date_trunc('second'::text, statement_timestamp())"
+    ],
+    [
+      "category",
+      "category_id",
+      "bigint",
+      "NO",
+      "nextval('category_category_id_seq'::regclass)"
+    ],
+    [
+      "category",
+      "category_name",
+      "character varying",
+      "NO",
+      null
+    ],
+    [
+      "category",
+      "description",
+      "character varying",
+      "YES",
+      "NULL::character varying"
+    ],
+    [
+      "category",
+      "sort_order",
+      "integer",
+      "YES",
+      "0"
+    ],
+    [
+      "category",
+      "created_at",
+      "timestamp without time zone",
+      "YES",
+      "date_trunc('second'::text, statement_timestamp())"
+    ],
+    [
+      "favorite",
+      "favorite_id",
+      "bigint",
+      "NO",
+      "nextval('favorite_favorite_id_seq'::regclass)"
+    ],
+    [
+      "favorite",
+      "user_id",
+      "bigint",
+      "NO",
+      null
+    ],
+    [
+      "favorite",
+      "goods_id",
+      "bigint",
+      "NO",
+      null
+    ],
+    [
+      "favorite",
+      "created_at",
+      "timestamp without time zone",
+      "YES",
+      "date_trunc('second'::text, statement_timestamp())"
+    ],
+    [
+      "goods",
+      "goods_id",
+      "bigint",
+      "NO",
+      "nextval('goods_goods_id_seq'::regclass)"
+    ],
+    [
+      "goods",
+      "seller_id",
+      "bigint",
+      "NO",
+      null
+    ],
+    [
+      "goods",
+      "category_id",
+      "bigint",
+      "NO",
+      null
+    ],
+    [
+      "goods",
+      "title",
+      "character varying",
+      "NO",
+      null
+    ],
+    [
+      "goods",
+      "description",
+      "text",
+      "YES",
+      null
+    ],
+    [
+      "goods",
+      "price",
+      "numeric",
+      "NO",
+      null
+    ],
+    [
+      "goods",
+      "original_price",
+      "numeric",
+      "YES",
+      "NULL::numeric"
+    ],
+    [
+      "goods",
+      "region",
+      "character varying",
+      "NO",
+      null
+    ],
+    [
+      "goods",
+      "condition_level",
+      "character varying",
+      "YES",
+      "'used'::character varying"
+    ],
+    [
+      "goods",
+      "status",
+      "character varying",
+      "YES",
+      "'on_sale'::character varying"
+    ],
+    [
+      "goods",
+      "view_count",
+      "bigint",
+      "YES",
+      "0"
+    ],
+    [
+      "goods",
+      "contact_phone",
+      "character varying",
+      "YES",
+      "NULL::character varying"
+    ],
+    [
+      "goods",
+      "contact_wechat",
+      "character varying",
+      "YES",
+      "NULL::character varying"
+    ],
+    [
+      "goods",
+      "created_at",
+      "timestamp without time zone",
+      "YES",
+      "date_trunc('second'::text, statement_timestamp())"
+    ],
+    [
+      "goods",
+      "updated_at",
+      "timestamp without time zone",
+      "YES",
+      "date_trunc('second'::text, statement_timestamp())"
+    ],
+    [
+      "goods_image",
+      "image_id",
+      "bigint",
+      "NO",
+      "nextval('goods_image_image_id_seq'::regclass)"
+    ],
+    [
+      "goods_image",
+      "goods_id",
+      "bigint",
+      "NO",
+      null
+    ],
+    [
+      "goods_image",
+      "image_url",
+      "character varying",
+      "NO",
+      null
+    ],
+    [
+      "goods_image",
+      "is_main",
+      "smallint",
+      "YES",
+      "0"
+    ],
+    [
+      "goods_image",
+      "sort_order",
+      "integer",
+      "YES",
+      "0"
+    ],
+    [
+      "goods_image",
+      "created_at",
+      "timestamp without time zone",
+      "YES",
+      "date_trunc('second'::text, statement_timestamp())"
+    ],
+    [
+      "order_info",
+      "order_id",
+      "bigint",
+      "NO",
+      "nextval('order_info_order_id_seq'::regclass)"
+    ],
+    [
+      "order_info",
+      "order_no",
+      "character varying",
+      "NO",
+      null
+    ],
+    [
+      "order_info",
+      "buyer_id",
+      "bigint",
+      "NO",
+      null
+    ],
+    [
+      "order_info",
+      "seller_id",
+      "bigint",
+      "NO",
+      null
+    ],
+    [
+      "order_info",
+      "goods_id",
+      "bigint",
+      "NO",
+      null
+    ],
+    [
+      "order_info",
+      "status",
+      "character varying",
+      "YES",
+      "'pending'::character varying"
+    ],
+    [
+      "order_info",
+      "remark",
+      "character varying",
+      "YES",
+      "NULL::character varying"
+    ],
+    [
+      "order_info",
+      "created_at",
+      "timestamp without time zone",
+      "YES",
+      "date_trunc('second'::text, statement_timestamp())"
+    ],
+    [
+      "order_info",
+      "updated_at",
+      "timestamp without time zone",
+      "YES",
+      "date_trunc('second'::text, statement_timestamp())"
+    ],
+    [
+      "review",
+      "review_id",
+      "bigint",
+      "NO",
+      "nextval('review_review_id_seq'::regclass)"
+    ],
+    [
+      "review",
+      "order_id",
+      "bigint",
+      "NO",
+      null
+    ],
+    [
+      "review",
+      "reviewer_id",
+      "bigint",
+      "NO",
+      null
+    ],
+    [
+      "review",
+      "seller_id",
+      "bigint",
+      "NO",
+      null
+    ],
+    [
+      "review",
+      "rating",
+      "smallint",
+      "NO",
+      null
+    ],
+    [
+      "review",
+      "content",
+      "text",
+      "YES",
+      null
+    ],
+    [
+      "review",
+      "created_at",
+      "timestamp without time zone",
+      "YES",
+      "date_trunc('second'::text, statement_timestamp())"
+    ],
+    [
+      "user",
+      "user_id",
+      "bigint",
+      "NO",
+      "nextval('user_user_id_seq'::regclass)"
+    ],
+    [
+      "user",
+      "username",
+      "character varying",
+      "NO",
+      null
+    ],
+    [
+      "user",
+      "password",
+      "character varying",
+      "NO",
+      null
+    ],
+    [
+      "user",
+      "real_name",
+      "character varying",
+      "NO",
+      null
+    ],
+    [
+      "user",
+      "student_id",
+      "character varying",
+      "NO",
+      null
+    ],
+    [
+      "user",
+      "phone",
+      "character varying",
+      "NO",
+      null
+    ],
+    [
+      "user",
+      "email",
+      "character varying",
+      "YES",
+      "NULL::character varying"
+    ],
+    [
+      "user",
+      "wechat",
+      "character varying",
+      "YES",
+      "NULL::character varying"
+    ],
+    [
+      "user",
+      "region",
+      "character varying",
+      "NO",
+      null
+    ],
+    [
+      "user",
+      "avatar",
+      "character varying",
+      "YES",
+      "NULL::character varying"
+    ],
+    [
+      "user",
+      "role",
+      "character varying",
+      "YES",
+      "'user'::character varying"
+    ],
+    [
+      "user",
+      "status",
+      "character varying",
+      "YES",
+      "'active'::character varying"
+    ],
+    [
+      "user",
+      "created_at",
+      "timestamp without time zone",
+      "YES",
+      "date_trunc('second'::text, statement_timestamp())"
+    ],
+    [
+      "user",
+      "updated_at",
+      "timestamp without time zone",
+      "YES",
+      "date_trunc('second'::text, statement_timestamp())"
+    ]
+  ],
+  "constraints": [
+    [
+      "admin_log",
+      "admin_log_pkey",
+      "p",
+      "PRIMARY KEY (log_id)"
+    ],
+    [
+      "admin_log",
+      "ck_admin_log_admin_id_uint32",
+      "c",
+      "CHECK (((admin_id >= 0) AND (admin_id <= 4294967295::bigint)))"
+    ],
+    [
+      "admin_log",
+      "ck_admin_log_log_id_uint32",
+      "c",
+      "CHECK (((log_id >= 0) AND (log_id <= 4294967295::bigint)))"
+    ],
+    [
+      "admin_log",
+      "ck_admin_log_target_id_uint32",
+      "c",
+      "CHECK (((target_id >= 0) AND (target_id <= 4294967295::bigint)))"
+    ],
+    [
+      "admin_log",
+      "fk_log_admin",
+      "f",
+      "FOREIGN KEY (admin_id) REFERENCES \"user\"(user_id) ON DELETE CASCADE"
+    ],
+    [
+      "category",
+      "category_pkey",
+      "p",
+      "PRIMARY KEY (category_id)"
+    ],
+    [
+      "category",
+      "category_uk_category_name",
+      "u",
+      "UNIQUE (category_name)"
+    ],
+    [
+      "category",
+      "ck_category_category_id_uint32",
+      "c",
+      "CHECK (((category_id >= 0) AND (category_id <= 4294967295::bigint)))"
+    ],
+    [
+      "favorite",
+      "ck_favorite_favorite_id_uint32",
+      "c",
+      "CHECK (((favorite_id >= 0) AND (favorite_id <= 4294967295::bigint)))"
+    ],
+    [
+      "favorite",
+      "ck_favorite_goods_id_uint32",
+      "c",
+      "CHECK (((goods_id >= 0) AND (goods_id <= 4294967295::bigint)))"
+    ],
+    [
+      "favorite",
+      "ck_favorite_user_id_uint32",
+      "c",
+      "CHECK (((user_id >= 0) AND (user_id <= 4294967295::bigint)))"
+    ],
+    [
+      "favorite",
+      "favorite_pkey",
+      "p",
+      "PRIMARY KEY (favorite_id)"
+    ],
+    [
+      "favorite",
+      "favorite_uk_user_goods",
+      "u",
+      "UNIQUE (user_id, goods_id)"
+    ],
+    [
+      "favorite",
+      "fk_favorite_goods",
+      "f",
+      "FOREIGN KEY (goods_id) REFERENCES goods(goods_id) ON DELETE CASCADE"
+    ],
+    [
+      "favorite",
+      "fk_favorite_user",
+      "f",
+      "FOREIGN KEY (user_id) REFERENCES \"user\"(user_id) ON DELETE CASCADE"
+    ],
+    [
+      "goods",
+      "ck_goods_category_id_uint32",
+      "c",
+      "CHECK (((category_id >= 0) AND (category_id <= 4294967295::bigint)))"
+    ],
+    [
+      "goods",
+      "ck_goods_condition_level",
+      "c",
+      "CHECK (((condition_level)::text = ANY ((ARRAY['new'::character varying, 'like_new'::character varying, 'used'::character varying, 'old'::character varying])::text[])))"
+    ],
+    [
+      "goods",
+      "ck_goods_goods_id_uint32",
+      "c",
+      "CHECK (((goods_id >= 0) AND (goods_id <= 4294967295::bigint)))"
+    ],
+    [
+      "goods",
+      "ck_goods_seller_id_uint32",
+      "c",
+      "CHECK (((seller_id >= 0) AND (seller_id <= 4294967295::bigint)))"
+    ],
+    [
+      "goods",
+      "ck_goods_status",
+      "c",
+      "CHECK (((status)::text = ANY ((ARRAY['on_sale'::character varying, 'sold'::character varying, 'off_shelf'::character varying])::text[])))"
+    ],
+    [
+      "goods",
+      "ck_goods_view_count_uint32",
+      "c",
+      "CHECK (((view_count >= 0) AND (view_count <= 4294967295::bigint)))"
+    ],
+    [
+      "goods",
+      "fk_goods_category",
+      "f",
+      "FOREIGN KEY (category_id) REFERENCES category(category_id) ON DELETE RESTRICT"
+    ],
+    [
+      "goods",
+      "fk_goods_seller",
+      "f",
+      "FOREIGN KEY (seller_id) REFERENCES \"user\"(user_id) ON DELETE CASCADE"
+    ],
+    [
+      "goods",
+      "goods_pkey",
+      "p",
+      "PRIMARY KEY (goods_id)"
+    ],
+    [
+      "goods_image",
+      "chk_is_main_bool",
+      "c",
+      "CHECK ((is_main = ANY (ARRAY[0, 1])))"
+    ],
+    [
+      "goods_image",
+      "ck_goods_image_goods_id_uint32",
+      "c",
+      "CHECK (((goods_id >= 0) AND (goods_id <= 4294967295::bigint)))"
+    ],
+    [
+      "goods_image",
+      "ck_goods_image_image_id_uint32",
+      "c",
+      "CHECK (((image_id >= 0) AND (image_id <= 4294967295::bigint)))"
+    ],
+    [
+      "goods_image",
+      "fk_image_goods",
+      "f",
+      "FOREIGN KEY (goods_id) REFERENCES goods(goods_id) ON DELETE CASCADE"
+    ],
+    [
+      "goods_image",
+      "goods_image_pkey",
+      "p",
+      "PRIMARY KEY (image_id)"
+    ],
+    [
+      "order_info",
+      "ck_order_info_buyer_id_uint32",
+      "c",
+      "CHECK (((buyer_id >= 0) AND (buyer_id <= 4294967295::bigint)))"
+    ],
+    [
+      "order_info",
+      "ck_order_info_goods_id_uint32",
+      "c",
+      "CHECK (((goods_id >= 0) AND (goods_id <= 4294967295::bigint)))"
+    ],
+    [
+      "order_info",
+      "ck_order_info_order_id_uint32",
+      "c",
+      "CHECK (((order_id >= 0) AND (order_id <= 4294967295::bigint)))"
+    ],
+    [
+      "order_info",
+      "ck_order_info_seller_id_uint32",
+      "c",
+      "CHECK (((seller_id >= 0) AND (seller_id <= 4294967295::bigint)))"
+    ],
+    [
+      "order_info",
+      "ck_order_info_status",
+      "c",
+      "CHECK (((status)::text = ANY ((ARRAY['pending'::character varying, 'confirmed'::character varying, 'completed'::character varying, 'cancelled'::character varying])::text[])))"
+    ],
+    [
+      "order_info",
+      "fk_order_buyer",
+      "f",
+      "FOREIGN KEY (buyer_id) REFERENCES \"user\"(user_id) ON DELETE CASCADE"
+    ],
+    [
+      "order_info",
+      "fk_order_goods",
+      "f",
+      "FOREIGN KEY (goods_id) REFERENCES goods(goods_id) ON DELETE CASCADE"
+    ],
+    [
+      "order_info",
+      "fk_order_seller",
+      "f",
+      "FOREIGN KEY (seller_id) REFERENCES \"user\"(user_id) ON DELETE CASCADE"
+    ],
+    [
+      "order_info",
+      "order_info_pkey",
+      "p",
+      "PRIMARY KEY (order_id)"
+    ],
+    [
+      "order_info",
+      "order_info_uk_order_no",
+      "u",
+      "UNIQUE (order_no)"
+    ],
+    [
+      "review",
+      "chk_rating_range",
+      "c",
+      "CHECK (((rating >= 1) AND (rating <= 5)))"
+    ],
+    [
+      "review",
+      "ck_review_order_id_uint32",
+      "c",
+      "CHECK (((order_id >= 0) AND (order_id <= 4294967295::bigint)))"
+    ],
+    [
+      "review",
+      "ck_review_review_id_uint32",
+      "c",
+      "CHECK (((review_id >= 0) AND (review_id <= 4294967295::bigint)))"
+    ],
+    [
+      "review",
+      "ck_review_reviewer_id_uint32",
+      "c",
+      "CHECK (((reviewer_id >= 0) AND (reviewer_id <= 4294967295::bigint)))"
+    ],
+    [
+      "review",
+      "ck_review_seller_id_uint32",
+      "c",
+      "CHECK (((seller_id >= 0) AND (seller_id <= 4294967295::bigint)))"
+    ],
+    [
+      "review",
+      "fk_review_order",
+      "f",
+      "FOREIGN KEY (order_id) REFERENCES order_info(order_id) ON DELETE CASCADE"
+    ],
+    [
+      "review",
+      "fk_review_reviewer",
+      "f",
+      "FOREIGN KEY (reviewer_id) REFERENCES \"user\"(user_id) ON DELETE CASCADE"
+    ],
+    [
+      "review",
+      "fk_review_seller",
+      "f",
+      "FOREIGN KEY (seller_id) REFERENCES \"user\"(user_id) ON DELETE CASCADE"
+    ],
+    [
+      "review",
+      "review_pkey",
+      "p",
+      "PRIMARY KEY (review_id)"
+    ],
+    [
+      "review",
+      "review_uk_order",
+      "u",
+      "UNIQUE (order_id)"
+    ],
+    [
+      "\"user\"",
+      "ck_user_role",
+      "c",
+      "CHECK (((role)::text = ANY ((ARRAY['user'::character varying, 'admin'::character varying])::text[])))"
+    ],
+    [
+      "\"user\"",
+      "ck_user_status",
+      "c",
+      "CHECK (((status)::text = ANY ((ARRAY['active'::character varying, 'banned'::character varying])::text[])))"
+    ],
+    [
+      "\"user\"",
+      "ck_user_user_id_uint32",
+      "c",
+      "CHECK (((user_id >= 0) AND (user_id <= 4294967295::bigint)))"
+    ],
+    [
+      "\"user\"",
+      "user_pkey",
+      "p",
+      "PRIMARY KEY (user_id)"
+    ],
+    [
+      "\"user\"",
+      "user_uk_student_id",
+      "u",
+      "UNIQUE (student_id)"
+    ],
+    [
+      "\"user\"",
+      "user_uk_username",
+      "u",
+      "UNIQUE (username)"
+    ]
+  ],
+  "indexes": [
+    [
+      "admin_log",
+      "admin_log_idx_action",
+      "CREATE INDEX admin_log_idx_action ON admin_log USING btree (action) TABLESPACE pg_default"
+    ],
+    [
+      "admin_log",
+      "admin_log_idx_admin",
+      "CREATE INDEX admin_log_idx_admin ON admin_log USING btree (admin_id) TABLESPACE pg_default"
+    ],
+    [
+      "admin_log",
+      "admin_log_idx_created_at",
+      "CREATE INDEX admin_log_idx_created_at ON admin_log USING btree (created_at) TABLESPACE pg_default"
+    ],
+    [
+      "admin_log",
+      "admin_log_idx_target",
+      "CREATE INDEX admin_log_idx_target ON admin_log USING btree (target_type, target_id) TABLESPACE pg_default"
+    ],
+    [
+      "admin_log",
+      "admin_log_pkey",
+      "CREATE UNIQUE INDEX admin_log_pkey ON admin_log USING btree (log_id) TABLESPACE pg_default"
+    ],
+    [
+      "category",
+      "category_pkey",
+      "CREATE UNIQUE INDEX category_pkey ON category USING btree (category_id) TABLESPACE pg_default"
+    ],
+    [
+      "category",
+      "category_uk_category_name",
+      "CREATE UNIQUE INDEX category_uk_category_name ON category USING btree (category_name) TABLESPACE pg_default"
+    ],
+    [
+      "favorite",
+      "favorite_idx_goods",
+      "CREATE INDEX favorite_idx_goods ON favorite USING btree (goods_id) TABLESPACE pg_default"
+    ],
+    [
+      "favorite",
+      "favorite_pkey",
+      "CREATE UNIQUE INDEX favorite_pkey ON favorite USING btree (favorite_id) TABLESPACE pg_default"
+    ],
+    [
+      "favorite",
+      "favorite_uk_user_goods",
+      "CREATE UNIQUE INDEX favorite_uk_user_goods ON favorite USING btree (user_id, goods_id) TABLESPACE pg_default"
+    ],
+    [
+      "goods",
+      "goods_idx_category",
+      "CREATE INDEX goods_idx_category ON goods USING btree (category_id) TABLESPACE pg_default"
+    ],
+    [
+      "goods",
+      "goods_idx_created_at",
+      "CREATE INDEX goods_idx_created_at ON goods USING btree (created_at) TABLESPACE pg_default"
+    ],
+    [
+      "goods",
+      "goods_idx_price",
+      "CREATE INDEX goods_idx_price ON goods USING btree (price) TABLESPACE pg_default"
+    ],
+    [
+      "goods",
+      "goods_idx_region",
+      "CREATE INDEX goods_idx_region ON goods USING btree (region) TABLESPACE pg_default"
+    ],
+    [
+      "goods",
+      "goods_idx_seller",
+      "CREATE INDEX goods_idx_seller ON goods USING btree (seller_id) TABLESPACE pg_default"
+    ],
+    [
+      "goods",
+      "goods_idx_status",
+      "CREATE INDEX goods_idx_status ON goods USING btree (status) TABLESPACE pg_default"
+    ],
+    [
+      "goods",
+      "goods_pkey",
+      "CREATE UNIQUE INDEX goods_pkey ON goods USING btree (goods_id) TABLESPACE pg_default"
+    ],
+    [
+      "goods_image",
+      "goods_image_idx_goods",
+      "CREATE INDEX goods_image_idx_goods ON goods_image USING btree (goods_id) TABLESPACE pg_default"
+    ],
+    [
+      "goods_image",
+      "goods_image_pkey",
+      "CREATE UNIQUE INDEX goods_image_pkey ON goods_image USING btree (image_id) TABLESPACE pg_default"
+    ],
+    [
+      "order_info",
+      "order_info_idx_buyer",
+      "CREATE INDEX order_info_idx_buyer ON order_info USING btree (buyer_id) TABLESPACE pg_default"
+    ],
+    [
+      "order_info",
+      "order_info_idx_goods",
+      "CREATE INDEX order_info_idx_goods ON order_info USING btree (goods_id) TABLESPACE pg_default"
+    ],
+    [
+      "order_info",
+      "order_info_idx_seller",
+      "CREATE INDEX order_info_idx_seller ON order_info USING btree (seller_id) TABLESPACE pg_default"
+    ],
+    [
+      "order_info",
+      "order_info_idx_status",
+      "CREATE INDEX order_info_idx_status ON order_info USING btree (status) TABLESPACE pg_default"
+    ],
+    [
+      "order_info",
+      "order_info_pkey",
+      "CREATE UNIQUE INDEX order_info_pkey ON order_info USING btree (order_id) TABLESPACE pg_default"
+    ],
+    [
+      "order_info",
+      "order_info_uk_order_no",
+      "CREATE UNIQUE INDEX order_info_uk_order_no ON order_info USING btree (order_no) TABLESPACE pg_default"
+    ],
+    [
+      "review",
+      "review_idx_reviewer",
+      "CREATE INDEX review_idx_reviewer ON review USING btree (reviewer_id) TABLESPACE pg_default"
+    ],
+    [
+      "review",
+      "review_idx_seller",
+      "CREATE INDEX review_idx_seller ON review USING btree (seller_id) TABLESPACE pg_default"
+    ],
+    [
+      "review",
+      "review_pkey",
+      "CREATE UNIQUE INDEX review_pkey ON review USING btree (review_id) TABLESPACE pg_default"
+    ],
+    [
+      "review",
+      "review_uk_order",
+      "CREATE UNIQUE INDEX review_uk_order ON review USING btree (order_id) TABLESPACE pg_default"
+    ],
+    [
+      "user",
+      "user_idx_region",
+      "CREATE INDEX user_idx_region ON \"user\" USING btree (region) TABLESPACE pg_default"
+    ],
+    [
+      "user",
+      "user_pkey",
+      "CREATE UNIQUE INDEX user_pkey ON \"user\" USING btree (user_id) TABLESPACE pg_default"
+    ],
+    [
+      "user",
+      "user_uk_student_id",
+      "CREATE UNIQUE INDEX user_uk_student_id ON \"user\" USING btree (student_id) TABLESPACE pg_default"
+    ],
+    [
+      "user",
+      "user_uk_username",
+      "CREATE UNIQUE INDEX user_uk_username ON \"user\" USING btree (username) TABLESPACE pg_default"
+    ]
+  ],
+  "triggers": [
+    [
+      "trg_goods_updated_at",
+      "CREATE DEFINER = omm TRIGGER trg_goods_updated_at BEFORE UPDATE ON goods FOR EACH ROW EXECUTE PROCEDURE campus_touch_updated_at()"
+    ],
+    [
+      "trg_order_info_updated_at",
+      "CREATE DEFINER = omm TRIGGER trg_order_info_updated_at BEFORE UPDATE ON order_info FOR EACH ROW EXECUTE PROCEDURE campus_touch_updated_at()"
+    ],
+    [
+      "trg_user_updated_at",
+      "CREATE DEFINER = omm TRIGGER trg_user_updated_at BEFORE UPDATE ON \"user\" FOR EACH ROW EXECUTE PROCEDURE campus_touch_updated_at()"
+    ]
+  ],
+  "sequences": [
+    [
+      "admin_log_log_id_seq",
+      "z"
+    ],
+    [
+      "category_category_id_seq",
+      "z"
+    ],
+    [
+      "favorite_favorite_id_seq",
+      "z"
+    ],
+    [
+      "goods_goods_id_seq",
+      "z"
+    ],
+    [
+      "goods_image_image_id_seq",
+      "z"
+    ],
+    [
+      "order_info_order_id_seq",
+      "z"
+    ],
+    [
+      "review_review_id_seq",
+      "z"
+    ],
+    [
+      "user_user_id_seq",
+      "z"
+    ]
+  ]
+}

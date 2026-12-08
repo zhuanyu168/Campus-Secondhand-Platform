@@ -1,0 +1,17 @@
+{
+  "source": {
+    "host": "127.0.0.1",
+    "port": 3306,
+    "user": "campus_reader",
+    "password": "REPLACE_LOCALLY",
+    "database": "campus_secondhand"
+  },
+  "target": {
+    "host": "127.0.0.1",
+    "port": 5432,
+    "user": "campus_migrator",
+    "password": "REPLACE_LOCALLY",
+    "database": "campus_secondhand_og",
+    "sslmode": "disable"
+  }
+}
