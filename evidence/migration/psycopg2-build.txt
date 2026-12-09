@@ -1,0 +1,20 @@
+PostgreSQL 9.2 large-object flag header: e7096e068e22f2300d259b8bbd8cf83de9120b14f8d4c9b8d11c6fa1e63e4a89
+Collecting psycopg2==2.9.10
+  Using cached psycopg2-2.9.10.tar.gz (385 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: psycopg2
+  Building wheel for psycopg2 (pyproject.toml): started
+  Building wheel for psycopg2 (pyproject.toml): finished with status 'done'
+  Created wheel for psycopg2: filename=psycopg2-2.9.10-cp311-cp311-linux_x86_64.whl size=165781 sha256=3f6886c2d0877abb8bd904a24e9c39504fcada3e8f8e13d719741f7191ae6314
+  Stored in directory: /root/.cache/pip/wheels/d9/83/60/e9660320860aef3c38a67dea6ff9538e4cad76502cb39ed280
+Successfully built psycopg2
+Installing collected packages: psycopg2
+Successfully installed psycopg2-2.9.10
+
+[notice] A new release of pip is available: 23.3.1 -> 26.3
+[notice] To update, run: python3 -m pip install --upgrade pip

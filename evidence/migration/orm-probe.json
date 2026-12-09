@@ -1,0 +1,20 @@
+{
+  "checked_at": "2026-12-07T15:39:29.740818+08:00",
+  "status": "PASSED",
+  "driver": "psycopg2 built against openGauss libpq",
+  "checks": [
+    {
+      "name": "INSERT and generated primary-key backfill",
+      "passed": true,
+      "generated_id": 1
+    },
+    {
+      "name": "ORM SELECT round-trip",
+      "passed": true
+    },
+    {
+      "name": "ORM UPDATE round-trip",
+      "passed": true
+    }
+  ]
+}

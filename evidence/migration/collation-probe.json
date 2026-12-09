@@ -1,0 +1,8 @@
+{
+  "checked_at": "2026-12-07T15:51:37.699624+08:00",
+  "probe": "username equality for ADMIN against seeded admin",
+  "mysql_count": 1,
+  "opengauss_count": 0,
+  "status": "DIFFERENCE_REQUIRES_APPLICATION_POLICY",
+  "action": "Confirm case/accent normalization, login lookup and unique-index strategy with application owner."
+}

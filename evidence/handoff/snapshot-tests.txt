@@ -1,0 +1,15 @@
+test_changed_field_is_rejected (test_handoff_snapshot.HandoffSnapshotTests.test_changed_field_is_rejected) ... ok
+test_complete_verified_demo_and_assets (test_handoff_snapshot.HandoffSnapshotTests.test_complete_verified_demo_and_assets) ... ok
+test_duplicate_primary_key_is_rejected (test_handoff_snapshot.HandoffSnapshotTests.test_duplicate_primary_key_is_rejected) ... ok
+test_exact_values_roundtrip (test_handoff_snapshot.HandoffSnapshotTests.test_exact_values_roundtrip) ... ok
+test_extra_table_is_rejected (test_handoff_snapshot.HandoffSnapshotTests.test_extra_table_is_rejected) ... ok
+test_invalid_next_sequence_value_is_rejected (test_handoff_snapshot.HandoffSnapshotTests.test_invalid_next_sequence_value_is_rejected) ... ok
+test_missing_row_is_rejected (test_handoff_snapshot.HandoffSnapshotTests.test_missing_row_is_rejected) ... ok
+test_short_row_is_rejected (test_handoff_snapshot.HandoffSnapshotTests.test_short_row_is_rejected) ... ok
+test_unknown_encoded_type_is_rejected (test_handoff_snapshot.HandoffSnapshotTests.test_unknown_encoded_type_is_rejected) ... ok
+test_upload_traversal_is_rejected (test_handoff_snapshot.HandoffSnapshotTests.test_upload_traversal_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.009s
+
+OK

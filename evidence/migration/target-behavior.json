@@ -1,0 +1,205 @@
+{
+  "checked_at": "2026-12-07T15:32:36.097127+08:00",
+  "database": "campus_secondhand_og_test",
+  "checks": [
+    {
+      "name": "user generated primary key",
+      "passed": true,
+      "generated_id": 5
+    },
+    {
+      "name": "category generated primary key",
+      "passed": true,
+      "generated_id": 7
+    },
+    {
+      "name": "goods generated primary key",
+      "passed": true,
+      "generated_id": 8
+    },
+    {
+      "name": "goods_image generated primary key",
+      "passed": true,
+      "generated_id": 11
+    },
+    {
+      "name": "favorite generated primary key",
+      "passed": true,
+      "generated_id": 2
+    },
+    {
+      "name": "order_info generated primary key",
+      "passed": true,
+      "generated_id": 5
+    },
+    {
+      "name": "admin_log generated primary key",
+      "passed": true,
+      "generated_id": 2
+    },
+    {
+      "name": "review generated primary key",
+      "passed": true,
+      "generated_id": 3
+    },
+    {
+      "name": "duplicate username",
+      "passed": true,
+      "expected_sqlstate": "23505",
+      "actual_sqlstate": "23505"
+    },
+    {
+      "name": "duplicate student ID",
+      "passed": true,
+      "expected_sqlstate": "23505",
+      "actual_sqlstate": "23505"
+    },
+    {
+      "name": "user.role invalid enum",
+      "passed": true,
+      "expected_sqlstate": "23514",
+      "actual_sqlstate": "23514"
+    },
+    {
+      "name": "user.status invalid enum",
+      "passed": true,
+      "expected_sqlstate": "23514",
+      "actual_sqlstate": "23514"
+    },
+    {
+      "name": "goods.condition_level invalid enum",
+      "passed": true,
+      "expected_sqlstate": "23514",
+      "actual_sqlstate": "23514"
+    },
+    {
+      "name": "goods.status invalid enum",
+      "passed": true,
+      "expected_sqlstate": "23514",
+      "actual_sqlstate": "23514"
+    },
+    {
+      "name": "order_info.status invalid enum",
+      "passed": true,
+      "expected_sqlstate": "23514",
+      "actual_sqlstate": "23514"
+    },
+    {
+      "name": "rating 0",
+      "passed": true,
+      "expected_sqlstate": "23514",
+      "actual_sqlstate": "23514"
+    },
+    {
+      "name": "rating 6",
+      "passed": true,
+      "expected_sqlstate": "23514",
+      "actual_sqlstate": "23514"
+    },
+    {
+      "name": "invalid image boolean",
+      "passed": true,
+      "expected_sqlstate": "23514",
+      "actual_sqlstate": "23514"
+    },
+    {
+      "name": "view_count -1",
+      "passed": true,
+      "expected_sqlstate": "23514",
+      "actual_sqlstate": "23514"
+    },
+    {
+      "name": "view_count 4294967296",
+      "passed": true,
+      "expected_sqlstate": "23514",
+      "actual_sqlstate": "23514"
+    },
+    {
+      "name": "negative unsigned primary key",
+      "passed": true,
+      "expected_sqlstate": "23514",
+      "actual_sqlstate": "23514"
+    },
+    {
+      "name": "invalid foreign key",
+      "passed": true,
+      "expected_sqlstate": "23503",
+      "actual_sqlstate": "23503"
+    },
+    {
+      "name": "category delete restricted",
+      "passed": true,
+      "expected_sqlstate": "23503",
+      "actual_sqlstate": "23503"
+    },
+    {
+      "name": "user historical INSERT time preserved",
+      "passed": true
+    },
+    {
+      "name": "user no-op UPDATE time preserved",
+      "passed": true
+    },
+    {
+      "name": "user changed UPDATE time refreshed",
+      "passed": true
+    },
+    {
+      "name": "user explicit UPDATE time preserved",
+      "passed": true
+    },
+    {
+      "name": "goods historical INSERT time preserved",
+      "passed": true
+    },
+    {
+      "name": "goods no-op UPDATE time preserved",
+      "passed": true
+    },
+    {
+      "name": "goods changed UPDATE time refreshed",
+      "passed": true
+    },
+    {
+      "name": "goods explicit UPDATE time preserved",
+      "passed": true
+    },
+    {
+      "name": "order_info historical INSERT time preserved",
+      "passed": true
+    },
+    {
+      "name": "order_info no-op UPDATE time preserved",
+      "passed": true
+    },
+    {
+      "name": "order_info changed UPDATE time refreshed",
+      "passed": true
+    },
+    {
+      "name": "order_info explicit UPDATE time preserved",
+      "passed": true
+    },
+    {
+      "name": "goods_image delete cascade",
+      "passed": true
+    },
+    {
+      "name": "favorite delete cascade",
+      "passed": true
+    },
+    {
+      "name": "order_info delete cascade",
+      "passed": true
+    },
+    {
+      "name": "review delete cascade",
+      "passed": true
+    },
+    {
+      "name": "test records rolled back; imported snapshot unchanged",
+      "passed": true
+    }
+  ],
+  "status": "PASSED"
+}

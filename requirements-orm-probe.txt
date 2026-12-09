@@ -1,0 +1,4 @@
+opengauss-sqlalchemy==2.4.0
+SQLAlchemy==2.1.10
+# Build with scripts/build_psycopg2_for_opengauss.sh against the course-VM libpq.
+psycopg2==2.9.10

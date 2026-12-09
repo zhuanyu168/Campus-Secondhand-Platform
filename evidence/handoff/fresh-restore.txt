@@ -1,0 +1,9 @@
+Uploads copied and verified: 1 files
+user: restored and verified 4 rows
+category: restored and verified 6 rows
+goods: restored and verified 7 rows
+goods_image: restored and verified 10 rows
+favorite: restored and verified 1 rows
+order_info: restored and verified 4 rows
+admin_log: restored and verified 1 rows
+review: restored and verified 2 rows

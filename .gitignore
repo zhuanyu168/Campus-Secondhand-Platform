@@ -11,5 +11,15 @@ venv/
 .vscode/
 *.swp
 *.swo
+.private/
+config/migration.local*.json
+evidence/migration/private/
+*.sql.gz
+.artifacts/campus-source.tar.gz
+.artifacts/
+config/target.local*.json
+evidence/migration/source/*.html
+evidence/handoff/local-*
+output/
 app/static/uploads/*
 !app/static/uploads/.gitkeep

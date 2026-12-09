@@ -1,0 +1,26 @@
+{
+  "captured_at": "2026-12-07T07:46:17.569Z",
+  "kind": "Real original-MySQL application browser screenshots",
+  "responses": [
+    {
+      "file": "A02-original-home.png",
+      "route": "/",
+      "status": 200
+    },
+    {
+      "file": "A02-completed-order.png",
+      "route": "/order/4",
+      "status": 200
+    },
+    {
+      "file": "A02-favorites.png",
+      "route": "/favorite/my",
+      "status": 200
+    },
+    {
+      "file": "A02-admin-logs.png",
+      "route": "/admin/logs",
+      "status": 200
+    }
+  ]
+}

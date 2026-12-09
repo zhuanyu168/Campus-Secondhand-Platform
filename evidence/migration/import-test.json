@@ -1,0 +1,81 @@
+{
+  "started_at": "2026-12-07T15:32:35.554814+08:00",
+  "status": "PASSED",
+  "tables": [
+    {
+      "table": "user",
+      "source_rows": 4,
+      "imported_rows": 4,
+      "min_id": 1,
+      "max_id": 4,
+      "next_id": 5,
+      "sha256": "223456901de0c2047c270f134c1ddd19ece28620480813bafcd9598c0812945d"
+    },
+    {
+      "table": "category",
+      "source_rows": 6,
+      "imported_rows": 6,
+      "min_id": 1,
+      "max_id": 6,
+      "next_id": 7,
+      "sha256": "0702c8eabd21e98b14b6d8a2fea59ef60cd5203ab048231fa0f3f71d68704e3b"
+    },
+    {
+      "table": "goods",
+      "source_rows": 7,
+      "imported_rows": 7,
+      "min_id": 1,
+      "max_id": 7,
+      "next_id": 8,
+      "sha256": "d6f6a7487d1b7050f35076f210879e1757f24a642780fe7c758236710bf99404"
+    },
+    {
+      "table": "goods_image",
+      "source_rows": 10,
+      "imported_rows": 10,
+      "min_id": 1,
+      "max_id": 10,
+      "next_id": 11,
+      "sha256": "a0527fa54a95db0cd4ffcc25375d724b8b6f1e4b645e6c4ecfcaaadf55295ea1"
+    },
+    {
+      "table": "favorite",
+      "source_rows": 1,
+      "imported_rows": 1,
+      "min_id": 1,
+      "max_id": 1,
+      "next_id": 2,
+      "sha256": "82c4f95e3efde82764f85bd26229939c5ca65fec148943e332545f273620b9be"
+    },
+    {
+      "table": "order_info",
+      "source_rows": 4,
+      "imported_rows": 4,
+      "min_id": 1,
+      "max_id": 4,
+      "next_id": 5,
+      "sha256": "c3b20a4edcbf7bb6debcaae35d6bba8b927210df7a8a3687bbd2447aec1928e1"
+    },
+    {
+      "table": "admin_log",
+      "source_rows": 1,
+      "imported_rows": 1,
+      "min_id": 1,
+      "max_id": 1,
+      "next_id": 2,
+      "sha256": "d271a80a36522147bca248aef7fa0499f266c175fa6d06c27b36b112497d9c90"
+    },
+    {
+      "table": "review",
+      "source_rows": 2,
+      "imported_rows": 2,
+      "min_id": 1,
+      "max_id": 2,
+      "next_id": 3,
+      "sha256": "3788ed28f4c8bddb05a4abb1075df5ad5d1189a92f3751d213cca77ddd3ef725"
+    }
+  ],
+  "source_database": "campus_secondhand",
+  "target_database": "campus_secondhand_og_test",
+  "finished_at": "2026-12-07T15:32:35.925915+08:00"
+}

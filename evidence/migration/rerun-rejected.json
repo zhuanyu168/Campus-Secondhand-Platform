@@ -1,0 +1,15 @@
+{
+  "started_at": "2026-12-07T15:51:37.314462+08:00",
+  "status": "FAILED",
+  "tables": [],
+  "source_database": "campus_secondhand",
+  "target_database": "campus_secondhand_og",
+  "error": {
+    "table": "user",
+    "primary_key": null,
+    "type": "RuntimeError",
+    "sqlstate": null,
+    "message": "Target user is not empty. Use a NEW dedicated database; no rows were imported."
+  },
+  "finished_at": "2026-12-07T15:51:37.534081+08:00"
+}
