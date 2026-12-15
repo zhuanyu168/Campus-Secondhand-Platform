@@ -19,7 +19,7 @@ def _generate_order_no():
 @login_required
 def create():
     goods_id = request.form.get('goods_id', type=int)
-    goods = Goods.query.get_or_404(goods_id)
+    goods = Goods.query.filter_by(goods_id=goods_id).with_for_update().first_or_404()
 
     # 不能购买自己的商品
     if goods.seller_id == session['user_id']:
@@ -69,7 +69,7 @@ def my_purchases():
     page = request.args.get('page', 1, type=int)
     pagination = OrderInfo.query \
         .filter_by(buyer_id=session['user_id']) \
-        .order_by(OrderInfo.created_at.desc()) \
+        .order_by(OrderInfo.created_at.desc(), OrderInfo.order_id.desc()) \
         .paginate(page=page, per_page=15, error_out=False)
 
     return render_template('order/my_purchases.html',
@@ -83,7 +83,7 @@ def my_sales():
     page = request.args.get('page', 1, type=int)
     pagination = OrderInfo.query \
         .filter_by(seller_id=session['user_id']) \
-        .order_by(OrderInfo.created_at.desc()) \
+        .order_by(OrderInfo.created_at.desc(), OrderInfo.order_id.desc()) \
         .paginate(page=page, per_page=15, error_out=False)
 
     return render_template('order/my_sales.html',

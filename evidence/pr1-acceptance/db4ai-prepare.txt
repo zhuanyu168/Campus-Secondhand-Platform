@@ -1,0 +1,15 @@
+INSERT 0 6
+CREATE VIEW
+CREATE VIEW
+ split | samples 
+-------+---------
+ train |       5
+ test  |       1
+(2 rows)
+
+ condition_score | count 
+-----------------+-------
+             .85 |     3
+             .65 |     2
+(2 rows)
+

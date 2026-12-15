@@ -1,19 +1,19 @@
 from sqlalchemy import Index, UniqueConstraint
 from app import db
+from app.models.types import ID_TYPE
 
 
 class Favorite(db.Model):
     __tablename__ = 'favorite'
     __table_args__ = (
-        UniqueConstraint('user_id', 'goods_id', name='uk_user_goods'),
-        Index('idx_goods', 'goods_id'),
-        {'mysql_charset': 'utf8mb4'}
+        UniqueConstraint('user_id', 'goods_id', name='favorite_uk_user_goods'),
+        Index('favorite_idx_goods', 'goods_id'),
     )
 
-    favorite_id = db.Column(db.Integer, primary_key=True, autoincrement=True)
-    user_id = db.Column(db.Integer, db.ForeignKey('user.user_id', ondelete='CASCADE'),
+    favorite_id = db.Column(ID_TYPE, primary_key=True, autoincrement=True)
+    user_id = db.Column(ID_TYPE, db.ForeignKey('user.user_id', ondelete='CASCADE'),
                         nullable=False)
-    goods_id = db.Column(db.Integer, db.ForeignKey('goods.goods_id', ondelete='CASCADE'),
+    goods_id = db.Column(ID_TYPE, db.ForeignKey('goods.goods_id', ondelete='CASCADE'),
                          nullable=False)
     created_at = db.Column(db.DateTime, default=db.func.current_timestamp())
 

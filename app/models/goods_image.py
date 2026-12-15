@@ -1,17 +1,17 @@
 from sqlalchemy import CheckConstraint, Index
 from app import db
+from app.models.types import ID_TYPE
 
 
 class GoodsImage(db.Model):
     __tablename__ = 'goods_image'
     __table_args__ = (
         CheckConstraint('is_main IN (0, 1)', name='chk_is_main_bool'),
-        Index('idx_goods', 'goods_id'),
-        {'mysql_charset': 'utf8mb4'}
+        Index('goods_image_idx_goods', 'goods_id'),
     )
 
-    image_id = db.Column(db.Integer, primary_key=True, autoincrement=True)
-    goods_id = db.Column(db.Integer, db.ForeignKey('goods.goods_id', ondelete='CASCADE'),
+    image_id = db.Column(ID_TYPE, primary_key=True, autoincrement=True)
+    goods_id = db.Column(ID_TYPE, db.ForeignKey('goods.goods_id', ondelete='CASCADE'),
                          nullable=False)
     image_url = db.Column(db.String(255), nullable=False)
     is_main = db.Column(db.SmallInteger, default=0)

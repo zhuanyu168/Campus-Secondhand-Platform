@@ -4,6 +4,9 @@
 """
 
 import pytest
+from datetime import datetime, time, timedelta, timezone
+from flask import template_rendered
+from app import db
 
 from tests.conftest import (
     create_user, create_category, create_goods, create_goods_image,
@@ -31,6 +34,27 @@ class TestDashboard:
         text = resp.get_data(as_text=True)
         # 页面应该渲染成功，包含关键区域
         assert '统计' in text or '仪表' in text or 'dashboard' in text.lower()
+
+    def test_today_orders_uses_shanghai_day_boundaries(self, client, app):
+        admin, buyer = _admin(), create_user()
+        login_admin(client, admin)
+        observed = []
+
+        def capture(sender, template, context, **extra):
+            observed.append(context['stats']['today_orders'])
+
+        midnight = datetime.combine(datetime.now(timezone(timedelta(hours=8))).date(), time.min)
+        with template_rendered.connected_to(capture, app):
+            assert client.get('/admin/dashboard').status_code == 200
+            goods = create_goods(admin)
+            for created_at in [midnight - timedelta(seconds=1), midnight,
+                               midnight + timedelta(days=1, seconds=-1),
+                               midnight + timedelta(days=1)]:
+                order = create_order(buyer, goods)
+                order.created_at = created_at
+                db.session.commit()
+            assert client.get('/admin/dashboard').status_code == 200
+        assert observed[1] - observed[0] == 2
 
 
 class TestUserManagement:

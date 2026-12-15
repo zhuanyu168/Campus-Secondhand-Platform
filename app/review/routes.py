@@ -10,7 +10,7 @@ def get_reviews_by_goods(goods_id):
     """通过商品ID查询关联评价列表（供 render_goods_reviews 宏使用）。"""
     return Review.query.join(OrderInfo).filter(
         OrderInfo.goods_id == goods_id
-    ).order_by(Review.created_at.desc()).all()
+    ).order_by(Review.created_at.desc(), Review.review_id.desc()).all()
 
 
 @review_bp.route('/create', methods=['GET', 'POST'])
@@ -60,7 +60,7 @@ def create_review():
 @login_required
 def my_reviews():
     """我发表的评价列表。"""
-    reviews = Review.query.filter_by(reviewer_id=session['user_id']).order_by(Review.created_at.desc()).all()
+    reviews = Review.query.filter_by(reviewer_id=session['user_id']).order_by(Review.created_at.desc(), Review.review_id.desc()).all()
     return render_template('review/my_reviews.html', reviews=reviews)
 
 
@@ -69,6 +69,6 @@ def seller_reviews(seller_id):
     """查看卖家收到的评价。"""
     from app.models import User
     seller = User.query.get_or_404(seller_id)
-    reviews = Review.query.filter_by(seller_id=seller_id).order_by(Review.created_at.desc()).all()
+    reviews = Review.query.filter_by(seller_id=seller_id).order_by(Review.created_at.desc(), Review.review_id.desc()).all()
     avg_rating = db.session.query(db.func.avg(Review.rating)).filter_by(seller_id=seller_id).scalar()
     return render_template('review/seller_reviews.html', seller=seller, reviews=reviews, avg_rating=avg_rating)

@@ -40,7 +40,7 @@ class TestSearch:
         """按分类筛选。"""
         seller = create_user()
         cat_a = create_category(name='教材')
-        cat_b = create_category(name='电子产品')
+        cat_b = create_category()
         create_goods(seller, category=cat_a, title='高等数学')
         create_goods(seller, category=cat_b, title='机械键盘')
 

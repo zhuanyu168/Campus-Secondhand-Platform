@@ -4,6 +4,9 @@
 """
 
 import secrets
+import os
+from sqlalchemy.engine import make_url
+from sqlalchemy import event
 
 import pytest
 from sqlalchemy.orm import scoped_session, sessionmaker
@@ -21,23 +24,52 @@ from app.models import (
 # =============================================================================
 
 @pytest.fixture(scope='session')
-def app():
+def app(tmp_path_factory):
     """创建 Flask app，切到独立测试库，建表。Session 级仅执行一次。"""
+    from app.config import opengauss_url
+    path = os.getenv('CAMPUS_TEST_CONFIG')
+    database_url = opengauss_url(path) if path else os.getenv('TEST_DATABASE_URL', 'sqlite://')
+
+    url = make_url(database_url)
+    if url.get_backend_name() != 'sqlite' and not (url.database or '').endswith('_test'):
+        raise ValueError('TEST_DATABASE_URL must point to a dedicated database ending in _test')
+    manage_schema = url.get_backend_name() in ('sqlite', 'mysql')
+    if not manage_schema and url.database != 'campus_secondhand_og_test':
+        raise ValueError('Use campus_secondhand_og_test for openGauss regression')
     _app = create_app(config_override={
         'TESTING': True,
+        'UPLOAD_FOLDER': str(tmp_path_factory.mktemp('uploads')),
         'WTF_CSRF_ENABLED': False,
         'SQLALCHEMY_DATABASE_URI':
-            'mysql+pymysql://root:@localhost:3306/campus_secondhand_test',
+            database_url,
     })
     with _app.app_context():
-        _db.create_all()
+        if url.get_backend_name() == 'sqlite':
+            # Python sqlite legacy mode otherwise releases savepoints outside
+            # the outer transaction, leaking committed factory rows.
+            @event.listens_for(_db.engine, 'connect')
+            def sqlite_connect(connection, record):
+                connection.isolation_level = None
+                connection.execute('PRAGMA foreign_keys=ON')
+
+            @event.listens_for(_db.engine, 'begin')
+            def sqlite_begin(connection):
+                connection.exec_driver_sql('BEGIN')
+        if manage_schema:
+            _db.create_all()
     yield _app
     with _app.app_context():
-        _db.drop_all()
+        if manage_schema:
+            _db.drop_all()
 
 
 @pytest.fixture(autouse=True)
 def _transaction(app):
+    with app.app_context():
+        yield from _isolated_transaction()
+
+
+def _isolated_transaction():
     """每个测试函数运行在一个数据库事务中，函数结束时自动回滚。
 
     实现原理：
@@ -48,14 +80,17 @@ def _transaction(app):
     connection = _db.engine.connect()
     transaction = connection.begin()
 
-    session_factory = sessionmaker(bind=connection)
+    original_session = _db.session
+    session_factory = sessionmaker(bind=connection, join_transaction_mode='create_savepoint')
     _db.session = scoped_session(session_factory)
 
-    yield
-
-    _db.session.remove()
-    transaction.rollback()
-    connection.close()
+    try:
+        yield
+    finally:
+        _db.session.remove()
+        transaction.rollback()
+        connection.close()
+        _db.session = original_session
 
 
 @pytest.fixture

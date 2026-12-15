@@ -1,4 +1,5 @@
 from flask import request, redirect, url_for, flash, render_template, session
+from datetime import date, datetime, time, timedelta, timezone
 from app import db
 from app.admin import admin_bp
 from app.models import User, Goods, Category, OrderInfo, AdminLog, Review
@@ -22,6 +23,8 @@ def _log_action(action, target_type=None, target_id=None, detail=None):
 @admin_required
 def dashboard():
     """管理后台仪表盘。"""
+    today_start = datetime.combine(datetime.now(timezone(timedelta(hours=8))).date(), time.min)
+    tomorrow_start = today_start + timedelta(days=1)
     stats = {
         'user_count': User.query.count(),
         'goods_count': Goods.query.count(),
@@ -29,11 +32,12 @@ def dashboard():
         'review_count': Review.query.count(),
         'pending_orders': OrderInfo.query.filter_by(status='pending').count(),
         'today_orders': OrderInfo.query.filter(
-            db.func.date(OrderInfo.created_at) == db.func.current_date()
+            OrderInfo.created_at >= today_start,
+            OrderInfo.created_at < tomorrow_start,
         ).count(),
     }
-    recent_orders = OrderInfo.query.order_by(OrderInfo.created_at.desc()).limit(5).all()
-    recent_logs = AdminLog.query.order_by(AdminLog.created_at.desc()).limit(10).all()
+    recent_orders = OrderInfo.query.order_by(OrderInfo.created_at.desc(), OrderInfo.order_id.desc()).limit(5).all()
+    recent_logs = AdminLog.query.order_by(AdminLog.created_at.desc(), AdminLog.log_id.desc()).limit(10).all()
     return render_template('admin/dashboard.html', stats=stats, recent_orders=recent_orders, recent_logs=recent_logs)
 
 
@@ -43,7 +47,7 @@ def users():
     """用户管理列表。"""
     page = request.args.get('page', 1, type=int)
     per_page = 20
-    pagination = User.query.order_by(User.created_at.desc()).paginate(
+    pagination = User.query.order_by(User.created_at.desc(), User.user_id.desc()).paginate(
         page=page, per_page=per_page, error_out=False
     )
     return render_template('admin/users.html', pagination=pagination)
@@ -82,7 +86,7 @@ def admin_goods():
     """商品管理列表。"""
     page = request.args.get('page', 1, type=int)
     per_page = 20
-    pagination = Goods.query.order_by(Goods.created_at.desc()).paginate(
+    pagination = Goods.query.order_by(Goods.created_at.desc(), Goods.goods_id.desc()).paginate(
         page=page, per_page=per_page, error_out=False
     )
     return render_template('admin/goods.html', pagination=pagination)
@@ -193,7 +197,7 @@ def admin_orders():
     """订单管理（只读）。"""
     page = request.args.get('page', 1, type=int)
     per_page = 20
-    pagination = OrderInfo.query.order_by(OrderInfo.created_at.desc()).paginate(
+    pagination = OrderInfo.query.order_by(OrderInfo.created_at.desc(), OrderInfo.order_id.desc()).paginate(
         page=page, per_page=per_page, error_out=False
     )
     return render_template('admin/orders.html', pagination=pagination)
@@ -212,12 +216,17 @@ def admin_logs():
     query = AdminLog.query
     if action_filter:
         query = query.filter(AdminLog.action == action_filter)
-    if date_from:
-        query = query.filter(AdminLog.created_at >= date_from)
-    if date_to:
-        query = query.filter(AdminLog.created_at <= date_to + ' 23:59:59')
+    try:
+        if date_from:
+            query = query.filter(AdminLog.created_at >= datetime.combine(date.fromisoformat(date_from), time.min))
+        if date_to:
+            end = datetime.combine(date.fromisoformat(date_to), time.min) + timedelta(days=1)
+            query = query.filter(AdminLog.created_at < end)
+    except (ValueError, OverflowError):
+        flash('请输入有效的筛选日期', 'error')
+        return redirect(url_for('admin.admin_logs'))
 
-    pagination = query.order_by(AdminLog.created_at.desc()).paginate(
+    pagination = query.order_by(AdminLog.created_at.desc(), AdminLog.log_id.desc()).paginate(
         page=page, per_page=per_page, error_out=False
     )
 

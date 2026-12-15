@@ -1,0 +1,4 @@
+-r requirements.txt
+SQLAlchemy==2.1.10
+opengauss-sqlalchemy==2.4.0
+# Then run bash scripts/build_psycopg2_for_opengauss.sh (official libpq).

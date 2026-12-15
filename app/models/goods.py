@@ -1,24 +1,24 @@
 from sqlalchemy import Index
 from sqlalchemy.ext.hybrid import hybrid_property
 from app import db
+from app.models.types import ID_TYPE
 
 
 class Goods(db.Model):
     __tablename__ = 'goods'
     __table_args__ = (
-        Index('idx_seller', 'seller_id'),
-        Index('idx_category', 'category_id'),
-        Index('idx_region', 'region'),
-        Index('idx_status', 'status'),
-        Index('idx_price', 'price'),
-        Index('idx_created_at', 'created_at'),
-        {'mysql_charset': 'utf8mb4'}
+        Index('goods_idx_seller', 'seller_id'),
+        Index('goods_idx_category', 'category_id'),
+        Index('goods_idx_region', 'region'),
+        Index('goods_idx_status', 'status'),
+        Index('goods_idx_price', 'price'),
+        Index('goods_idx_created_at', 'created_at'),
     )
 
-    goods_id = db.Column(db.Integer, primary_key=True, autoincrement=True)
-    seller_id = db.Column(db.Integer, db.ForeignKey('user.user_id', ondelete='CASCADE'),
+    goods_id = db.Column(ID_TYPE, primary_key=True, autoincrement=True)
+    seller_id = db.Column(ID_TYPE, db.ForeignKey('user.user_id', ondelete='CASCADE'),
                           nullable=False)
-    category_id = db.Column(db.Integer,
+    category_id = db.Column(ID_TYPE,
                             db.ForeignKey('category.category_id', ondelete='RESTRICT'),
                             nullable=False)
     title = db.Column(db.String(100), nullable=False)
@@ -26,14 +26,14 @@ class Goods(db.Model):
     price = db.Column(db.Numeric(10, 2), nullable=False)
     original_price = db.Column(db.Numeric(10, 2), nullable=True)
     region = db.Column(db.String(50), nullable=False)
-    condition_level = db.Column(db.Enum('new', 'like_new', 'used', 'old'), default='used')
-    status = db.Column(db.Enum('on_sale', 'sold', 'off_shelf'), default='on_sale')
-    view_count = db.Column(db.Integer, default=0)
+    condition_level = db.Column(db.Enum('new', 'like_new', 'used', 'old', length=20, native_enum=False, create_constraint=True, name='ck_goods_condition_level'), default='used')
+    status = db.Column(db.Enum('on_sale', 'sold', 'off_shelf', length=20, native_enum=False, create_constraint=True, name='ck_goods_status'), default='on_sale')
+    view_count = db.Column(ID_TYPE, default=0)
     contact_phone = db.Column(db.String(15), nullable=True)
     contact_wechat = db.Column(db.String(50), nullable=True)
     created_at = db.Column(db.DateTime, default=db.func.current_timestamp())
     updated_at = db.Column(db.DateTime, default=db.func.current_timestamp(),
-                           onupdate=db.func.current_timestamp())
+                           server_onupdate=db.FetchedValue())
 
     # A完整负责的relationship
     images = db.relationship('GoodsImage', backref='goods', lazy=True,

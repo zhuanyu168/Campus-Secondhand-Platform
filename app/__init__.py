@@ -1,4 +1,7 @@
 import importlib
+import os
+from sqlalchemy import event
+from app.config import opengauss_url
 from flask import Flask, render_template
 from flask_sqlalchemy import SQLAlchemy
 from flask_wtf.csrf import CSRFProtect
@@ -14,7 +17,18 @@ def create_app(config_override=None):
     if config_override:
         app.config.update(config_override)
 
+    path = os.getenv("CAMPUS_DB_CONFIG")
+    if path and "SQLALCHEMY_DATABASE_URI" not in (config_override or {}):
+        app.config["SQLALCHEMY_DATABASE_URI"] = opengauss_url(path)
+
     db.init_app(app)
+    with app.app_context():
+        if db.engine.url.get_backend_name() == "opengauss":
+            @event.listens_for(db.engine, "connect")
+            def set_timezone(connection, record):
+                with connection.cursor() as cursor:
+                    cursor.execute("SET TIME ZONE 'Asia/Shanghai'")
+                connection.commit()
     csrf.init_app(app)
 
     # 全局错误处理
@@ -32,13 +46,10 @@ def create_app(config_override=None):
         return render_template('errors/500.html'), 500
 
     # 自动激活已存在的蓝图模块
-    _modules = ['goods', 'auth', 'order', 'favorite', 'review', 'admin']
+    _modules = ['goods', 'auth', 'order', 'favorite', 'review', 'admin', 'pricing']
     for mod_name in _modules:
-        try:
-            mod = importlib.import_module(f'app.{mod_name}')
-            mod.init_app(app)
-        except ImportError:
-            pass  # 模块尚未创建，跳过
+        mod = importlib.import_module(f'app.{mod_name}')
+        mod.init_app(app)
 
     # 模板全局函数
     @app.template_global()
