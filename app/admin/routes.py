@@ -33,8 +33,8 @@ def dashboard():
             db.func.date(OrderInfo.created_at) == db.func.current_date()
         ).count(),
     }
-    recent_orders = OrderInfo.query.order_by(OrderInfo.created_at.desc()).limit(5).all()
-    recent_logs = AdminLog.query.order_by(AdminLog.created_at.desc()).limit(10).all()
+    recent_orders = OrderInfo.query.order_by(OrderInfo.created_at.desc(), OrderInfo.order_id.desc()).limit(5).all()
+    recent_logs = AdminLog.query.order_by(AdminLog.created_at.desc(), AdminLog.log_id.desc()).limit(10).all()
     return render_template('admin/dashboard.html', stats=stats, recent_orders=recent_orders, recent_logs=recent_logs)
 
 
@@ -44,7 +44,7 @@ def users():
     """用户管理列表。"""
     page = request.args.get('page', 1, type=int)
     per_page = 20
-    pagination = User.query.order_by(User.created_at.desc()).paginate(
+    pagination = User.query.order_by(User.created_at.desc(), User.user_id.desc()).paginate(
         page=page, per_page=per_page, error_out=False
     )
     return render_template('admin/users.html', pagination=pagination)
@@ -83,7 +83,7 @@ def admin_goods():
     """商品管理列表。"""
     page = request.args.get('page', 1, type=int)
     per_page = 20
-    pagination = Goods.query.order_by(Goods.created_at.desc()).paginate(
+    pagination = Goods.query.order_by(Goods.created_at.desc(), Goods.goods_id.desc()).paginate(
         page=page, per_page=per_page, error_out=False
     )
     return render_template('admin/goods.html', pagination=pagination)
@@ -194,7 +194,7 @@ def admin_orders():
     """订单管理（只读）。"""
     page = request.args.get('page', 1, type=int)
     per_page = 20
-    pagination = OrderInfo.query.order_by(OrderInfo.created_at.desc()).paginate(
+    pagination = OrderInfo.query.order_by(OrderInfo.created_at.desc(), OrderInfo.order_id.desc()).paginate(
         page=page, per_page=per_page, error_out=False
     )
     return render_template('admin/orders.html', pagination=pagination)
@@ -223,7 +223,7 @@ def admin_logs():
         flash('请输入有效的筛选日期', 'error')
         return redirect(url_for('admin.admin_logs'))
 
-    pagination = query.order_by(AdminLog.created_at.desc()).paginate(
+    pagination = query.order_by(AdminLog.created_at.desc(), AdminLog.log_id.desc()).paginate(
         page=page, per_page=per_page, error_out=False
     )
 

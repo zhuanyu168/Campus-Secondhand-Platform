@@ -81,5 +81,5 @@ def remove_favorite():
 def my_favorites():
     """我的收藏列表。"""
     user_id = session['user_id']
-    favorites = Favorite.query.filter_by(user_id=user_id).order_by(Favorite.created_at.desc()).all()
+    favorites = Favorite.query.filter_by(user_id=user_id).order_by(Favorite.created_at.desc(), Favorite.favorite_id.desc()).all()
     return render_template('favorite/my_favorites.html', favorites=favorites)

@@ -1,7 +1,7 @@
 import os
 import uuid
 from flask import current_app
-from werkzeug.utils import secure_filename
+from pathlib import Path
 
 
 def allowed_file(filename):
@@ -20,13 +20,17 @@ def save_upload_file(file, subdir):
     if not allowed_file(file.filename):
         raise ValueError('不支持的文件类型')
 
-    ext = secure_filename(file.filename).rsplit('.', 1)[1].lower()
+    ext = file.filename.rsplit('.', 1)[1].lower()
     filename = f"{uuid.uuid4().hex}.{ext}"
     upload_dir = os.path.join(current_app.config['UPLOAD_FOLDER'], subdir)
     os.makedirs(upload_dir, exist_ok=True)
 
     abs_path = os.path.join(upload_dir, filename)
-    file.save(abs_path)
+    try:
+        file.save(abs_path)
+    except OSError:
+        Path(abs_path).unlink(missing_ok=True)
+        raise
 
     rel_path = f"/static/uploads/{subdir}/{filename}"
     return rel_path
@@ -36,7 +40,13 @@ def delete_upload_file(file_path):
     """删除物理文件。file_path 为相对路径如 /static/uploads/goods/xxx.jpg"""
     if not file_path:
         return
-    abs_path = os.path.join(current_app.root_path, file_path.lstrip('/'))
+    prefix = '/static/uploads/'
+    if not file_path.startswith(prefix):
+        return
+    root = os.path.realpath(current_app.config['UPLOAD_FOLDER'])
+    abs_path = os.path.realpath(os.path.join(root, file_path[len(prefix):]))
+    if os.path.commonpath([root, abs_path]) != root:
+        return
     if os.path.exists(abs_path):
         os.remove(abs_path)
 

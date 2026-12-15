@@ -17,7 +17,7 @@ class PricingUnavailable(Exception):
 def estimate_price(original_price, condition):
     if not current_app.config.get('DB4AI_ENABLED'):
         raise PricingUnavailable('参考定价尚未启用，请联系管理员完成模型配置。')
-    if db.engine.dialect.name != 'opengauss':
+    if db.engine.url.get_backend_name() != 'opengauss':
         raise PricingUnavailable('参考定价需要连接支持 DB4AI 的 openGauss 数据库。')
     try:
         # Normalize original price identically during training and inference.
@@ -33,8 +33,9 @@ def estimate_price(original_price, condition):
         raise PricingUnavailable('模型暂不可用，请联系管理员检查训练结果及 DB4AI 支持情况。') from exc
     try:
         price = Decimal(str(result))
-        if not price.is_finite() or price <= 0:
+        price = price.quantize(Decimal('0.01'))
+        if not price.is_finite() or price <= 0 or price > Decimal('99999999.99'):
             raise ValueError('invalid prediction')
-        return price.quantize(Decimal('0.01'))
+        return price
     except (ValueError, ArithmeticError) as exc:
         raise PricingUnavailable('模型未给出有效价格，请由卖家自行定价。') from exc

@@ -1,4 +1,7 @@
 import os
+import json
+from pathlib import Path
+from sqlalchemy.engine import URL
 from datetime import timedelta
 
 
@@ -18,3 +21,12 @@ class Config:
 
     WTF_CSRF_ENABLED = True
     PERMANENT_SESSION_LIFETIME = timedelta(days=7)
+
+
+def opengauss_url(path):
+    target = json.loads(Path(path).read_text(encoding="utf-8"))["target"]
+    return URL.create(
+        "opengauss+psycopg2", username=target["user"], password=target["password"],
+        host=target["host"], port=int(target["port"]), database=target["database"],
+        query={"sslmode": target.get("sslmode", "disable")},
+    )

@@ -1,3 +1,4 @@
+from decimal import Decimal, InvalidOperation
 from flask import render_template, redirect, url_for, flash, request, session, jsonify
 from app.goods import goods_bp
 from app.goods.forms import GoodsForm, SearchForm
@@ -5,6 +6,14 @@ from app import db
 from app.models import Goods, GoodsImage, Category, Favorite
 from app.decorators import login_required
 from app.utils import allowed_file, save_upload_file, delete_upload_file
+
+
+def _price_bound(raw):
+    try:
+        value = Decimal(raw)
+    except InvalidOperation:
+        return None
+    return value if value.is_finite() and value.copy_abs() < 100000000 else None
 
 
 def _set_category_choices(form):
@@ -30,8 +39,8 @@ def index():
     # --- 读取查询参数 ---
     q = request.args.get('q', '').strip()
     category_id = request.args.get('category_id', type=int)
-    min_price = request.args.get('min_price', type=float)
-    max_price = request.args.get('max_price', type=float)
+    min_price = request.args.get('min_price', type=_price_bound)
+    max_price = request.args.get('max_price', type=_price_bound)
     region = request.args.get('region', '')
     condition_level = request.args.get('condition_level', '')
     sort = request.args.get('sort', 'newest')
@@ -130,25 +139,25 @@ def publish():
             contact_wechat=form.contact_wechat.data or None,
             status='on_sale'
         )
-        db.session.add(goods)
-        db.session.commit()
+        if any(not allowed_file(f.filename) for f in uploaded_images):
+            flash('包含不支持的文件类型，请重新选择图片', 'error')
+            return render_template('goods/publish.html', form=form)
 
-        # 保存上传的图片
-        is_first = True
-        for file in uploaded_images:
-            try:
+        saved = []
+        try:
+            db.session.add(goods)
+            db.session.flush()  # Obtain the sequence ID without committing a partial listing.
+            for index, file in enumerate(uploaded_images):
                 path = save_upload_file(file, f'goods_{goods.goods_id}')
-            except ValueError:
-                flash('包含不支持的文件类型，已跳过', 'warning')
-                continue
-            img = GoodsImage(
-                goods_id=goods.goods_id,
-                image_url=path,
-                is_main=1 if is_first else 0
-            )
-            db.session.add(img)
-            is_first = False
-        db.session.commit()
+                saved.append(path)
+                db.session.add(GoodsImage(goods_id=goods.goods_id, image_url=path,
+                                           is_main=int(index == 0), sort_order=index))
+            db.session.commit()
+        except Exception:
+            db.session.rollback()
+            for path in saved:
+                delete_upload_file(path)
+            raise
 
         flash('商品发布成功！', 'success')
         return redirect(url_for('goods.detail', goods_id=goods.goods_id))
@@ -183,7 +192,7 @@ def detail(goods_id):
         Goods.category_id == goods.category_id,
         Goods.status == 'on_sale',
         Goods.goods_id != goods_id
-    ).order_by(Goods.created_at.desc()).limit(4).all()
+    ).order_by(Goods.created_at.desc(), Goods.goods_id.desc()).limit(4).all()
 
     return render_template('goods/detail.html',
                            goods=goods,
@@ -201,7 +210,7 @@ def my_goods():
     """当前用户发布的商品列表。"""
     page = request.args.get('page', 1, type=int)
     pagination = Goods.query.filter_by(seller_id=session['user_id'])\
-        .order_by(Goods.created_at.desc())\
+        .order_by(Goods.created_at.desc(), Goods.goods_id.desc())\
         .paginate(page=page, per_page=12, error_out=False)
 
     return render_template('goods/my_goods.html',

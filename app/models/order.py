@@ -1,32 +1,32 @@
 from sqlalchemy import Index, UniqueConstraint
 from app import db
+from app.models.types import ID_TYPE
 
 
 class OrderInfo(db.Model):
     __tablename__ = 'order_info'
     __table_args__ = (
-        UniqueConstraint('order_no', name='uk_order_no'),
-        Index('idx_buyer_order', 'buyer_id'),
-        Index('idx_seller_order', 'seller_id'),
-        Index('idx_goods_order', 'goods_id'),
-        Index('idx_status_order', 'status'),
-        {'mysql_charset': 'utf8mb4'}
+        UniqueConstraint('order_no', name='order_info_uk_order_no'),
+        Index('order_info_idx_buyer', 'buyer_id'),
+        Index('order_info_idx_seller', 'seller_id'),
+        Index('order_info_idx_goods', 'goods_id'),
+        Index('order_info_idx_status', 'status'),
     )
 
-    order_id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    order_id = db.Column(ID_TYPE, primary_key=True, autoincrement=True)
     order_no = db.Column(db.String(50), nullable=False)
-    buyer_id = db.Column(db.Integer, db.ForeignKey('user.user_id', ondelete='CASCADE'),
+    buyer_id = db.Column(ID_TYPE, db.ForeignKey('user.user_id', ondelete='CASCADE'),
                          nullable=False)
-    seller_id = db.Column(db.Integer, db.ForeignKey('user.user_id', ondelete='CASCADE'),
+    seller_id = db.Column(ID_TYPE, db.ForeignKey('user.user_id', ondelete='CASCADE'),
                           nullable=False)
-    goods_id = db.Column(db.Integer, db.ForeignKey('goods.goods_id', ondelete='CASCADE'),
+    goods_id = db.Column(ID_TYPE, db.ForeignKey('goods.goods_id', ondelete='CASCADE'),
                          nullable=False)
-    status = db.Column(db.Enum('pending', 'confirmed', 'completed', 'cancelled', native_enum=False, create_constraint=True, name='chk_order_status'),
+    status = db.Column(db.Enum('pending', 'confirmed', 'completed', 'cancelled', length=20, native_enum=False, create_constraint=True, name='ck_order_info_status'),
                        default='pending')
     remark = db.Column(db.String(255), nullable=True)
     created_at = db.Column(db.DateTime, default=db.func.current_timestamp())
     updated_at = db.Column(db.DateTime, default=db.func.current_timestamp(),
-                           onupdate=db.func.current_timestamp())
+                           server_onupdate=db.FetchedValue())
 
     # === 成员B补充区域：OrderInfo relationship ===
     goods = db.relationship('Goods', backref='orders', lazy=True)

@@ -24,15 +24,21 @@ from app.models import (
 # =============================================================================
 
 @pytest.fixture(scope='session')
-def app():
+def app(tmp_path_factory):
     """创建 Flask app，切到独立测试库，建表。Session 级仅执行一次。"""
-    database_url = os.environ.get('TEST_DATABASE_URL',
-        'mysql+pymysql://root:@localhost:3306/campus_secondhand_test')
+    from app.config import opengauss_url
+    path = os.getenv('CAMPUS_TEST_CONFIG')
+    database_url = opengauss_url(path) if path else os.getenv('TEST_DATABASE_URL', 'sqlite://')
+
     url = make_url(database_url)
     if url.get_backend_name() != 'sqlite' and not (url.database or '').endswith('_test'):
         raise ValueError('TEST_DATABASE_URL must point to a dedicated database ending in _test')
+    manage_schema = url.get_backend_name() in ('sqlite', 'mysql')
+    if not manage_schema and url.database != 'campus_secondhand_og_test':
+        raise ValueError('Use campus_secondhand_og_test for openGauss regression')
     _app = create_app(config_override={
         'TESTING': True,
+        'UPLOAD_FOLDER': str(tmp_path_factory.mktemp('uploads')),
         'WTF_CSRF_ENABLED': False,
         'SQLALCHEMY_DATABASE_URI':
             database_url,
@@ -49,14 +55,21 @@ def app():
             @event.listens_for(_db.engine, 'begin')
             def sqlite_begin(connection):
                 connection.exec_driver_sql('BEGIN')
-        _db.create_all()
+        if manage_schema:
+            _db.create_all()
     yield _app
     with _app.app_context():
-        _db.drop_all()
+        if manage_schema:
+            _db.drop_all()
 
 
 @pytest.fixture(autouse=True)
 def _transaction(app):
+    with app.app_context():
+        yield from _isolated_transaction()
+
+
+def _isolated_transaction():
     """每个测试函数运行在一个数据库事务中，函数结束时自动回滚。
 
     实现原理：
