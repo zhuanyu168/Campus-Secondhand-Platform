@@ -1,5 +1,5 @@
 from flask import request, redirect, url_for, flash, render_template, session
-from datetime import date, datetime, time, timedelta
+from datetime import date, datetime, time, timedelta, timezone
 from app import db
 from app.admin import admin_bp
 from app.models import User, Goods, Category, OrderInfo, AdminLog, Review
@@ -23,6 +23,8 @@ def _log_action(action, target_type=None, target_id=None, detail=None):
 @admin_required
 def dashboard():
     """管理后台仪表盘。"""
+    today_start = datetime.combine(datetime.now(timezone(timedelta(hours=8))).date(), time.min)
+    tomorrow_start = today_start + timedelta(days=1)
     stats = {
         'user_count': User.query.count(),
         'goods_count': Goods.query.count(),
@@ -30,7 +32,8 @@ def dashboard():
         'review_count': Review.query.count(),
         'pending_orders': OrderInfo.query.filter_by(status='pending').count(),
         'today_orders': OrderInfo.query.filter(
-            db.func.date(OrderInfo.created_at) == db.func.current_date()
+            OrderInfo.created_at >= today_start,
+            OrderInfo.created_at < tomorrow_start,
         ).count(),
     }
     recent_orders = OrderInfo.query.order_by(OrderInfo.created_at.desc(), OrderInfo.order_id.desc()).limit(5).all()

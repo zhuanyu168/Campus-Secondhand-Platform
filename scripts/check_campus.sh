@@ -11,7 +11,7 @@ py=.venv/bin/python
 "$py" scripts/verify_handoff_snapshot.py --report evidence/handoff/local-before.json
 status=0
 LD_PRELOAD=/usr/lib64/libstdc++.so.6 LD_LIBRARY_PATH="$GAUSSHOME/lib" \
-  "$py" -m pytest -vs --tb=short tests/test_campus_regression.py \
+  "$py" -m pytest -vs --tb=short tests/api tests/test_verification_fixes.py tests/test_campus_regression.py \
   --junitxml=evidence/handoff/local-regression.xml 2>&1 | tee evidence/handoff/local-regression.log || status=$?
 "$py" scripts/verify_handoff_snapshot.py --report evidence/handoff/local-after.json
 exit "$status"

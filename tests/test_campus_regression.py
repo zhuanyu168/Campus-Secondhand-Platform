@@ -5,6 +5,7 @@ from io import BytesIO
 from pathlib import Path
 from secrets import token_hex
 
+import pytest
 from sqlalchemy import text
 
 from app import db
@@ -136,3 +137,14 @@ def test_pricing_page_result(client, monkeypatch):
     monkeypatch.setattr("app.pricing.routes.estimate_price", predict)
     page = client.post("/pricing/", data=dict(original_price="299.00", condition="used"))
     assert "¥148.20" in page.get_data(as_text=True)
+
+
+@pytest.mark.parametrize('value', ['sNaN', 'NaN', 'Infinity', '-Infinity'])
+def test_pricing_rejects_nonfinite_input(client, monkeypatch, value):
+    def unexpected_prediction(*args):
+        pytest.fail('Invalid input must not reach DB4AI inference')
+
+    monkeypatch.setattr('app.pricing.routes.estimate_price', unexpected_prediction)
+    page = client.post('/pricing/', data=dict(original_price=value, condition='used'))
+    assert page.status_code == 200
+    assert '请输入有效的有限原价' in page.get_data(as_text=True)
